@@ -1,0 +1,54 @@
+{
+  "steps": 80000,
+  "effective_batch": 32,
+  "learnable_params": 924801031,
+  "total_params": 924801031,
+  "dataset_frames": 2238036,
+  "dataset_load_s": 6,
+  "policy_init_s": 23,
+  "final_elapsed_s": 43223,
+  "steady_s_per_step": 0.53,
+  "samples_per_s": 60.37735849056603,
+  "checkpoints": [
+    {
+      "step": 10000,
+      "train_elapsed_s": 5692.47,
+      "save_s": 5
+    },
+    {
+      "step": 20000,
+      "train_elapsed_s": 11051.47,
+      "save_s": 5
+    },
+    {
+      "step": 30000,
+      "train_elapsed_s": 16420.47,
+      "save_s": 4
+    },
+    {
+      "step": 40000,
+      "train_elapsed_s": 21785.47,
+      "save_s": 5
+    },
+    {
+      "step": 50000,
+      "train_elapsed_s": 27148.47,
+      "save_s": 4
+    },
+    {
+      "step": 60000,
+      "train_elapsed_s": 32508.47,
+      "save_s": 4
+    },
+    {
+      "step": 70000,
+      "train_elapsed_s": 37864.47,
+      "save_s": 4
+    },
+    {
+      "step": 80000,
+      "train_elapsed_s": 43223.0,
+      "save_s": 6
+    }
+  ]
+}

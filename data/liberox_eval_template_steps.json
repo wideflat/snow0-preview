@@ -1,0 +1,20 @@
+{
+  "spec": "liberox_eval_template_steps",
+  "purpose": "Add the number of executed steps `steps` (1-based, including the step that succeeded) of each successful episode to the result jsonl of LIBERO-X's eval_template.py. Logging only: the evaluation behaviour (the environment, the queries to the policy, the cutoff, the success judgement) is unchanged. The all-task evaluation runs with a cutoff of 800 and derives the outcome under a shorter cutoff such as 640 from `steps`.",
+  "target": "/opt/LIBERO-X/eval_template.py(meituan/LIBERO-X f528726421c7211d8eb05fe48e9e5e2535ccc813)",
+  "applied_by": "tools/liberox_template_patch.py (the driver script applies it to a copy extracted from the image and mounts the patched copy read-only into the container; the image itself is not modified)",
+  "edits": [
+    {
+      "old": "    failure_stage: Optional[str] = None,\n    error: Optional[Exception] = None,\n) -> None:\n    result = {\n",
+      "new": "    failure_stage: Optional[str] = None,\n    error: Optional[Exception] = None,\n    steps: Optional[int] = None,\n) -> None:\n    result = {\n"
+    },
+    {
+      "old": "    if failure_stage:\n        result[\"failure_stage\"] = failure_stage\n",
+      "new": "    if failure_stage:\n        result[\"failure_stage\"] = failure_stage\n    if steps is not None:\n        result[\"steps\"] = int(steps)\n"
+    },
+    {
+      "old": "                str(video_path),\n                prompt_tag=prompt_tag,\n            )\n",
+      "new": "                str(video_path),\n                prompt_tag=prompt_tag,\n                steps=(t - args.num_steps_wait + 1) if done else None,\n            )\n"
+    }
+  ]
+}

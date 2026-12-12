@@ -1,0 +1,112 @@
+cff-version: 1.2.0
+message: "If you use this code or the Snow0-Preview models, please cite this repository and the works below."
+title: "snow0-preview: code and results for Snow0-Preview-base, Snow0-Preview-LIBEROplus and Snow0-Preview-LIBEROX"
+abstract: "Code to run and fine-tune three lightweight (925M-parameter) vision-language-action policies, with their settings and measured results, all with CC BY-NC 4.0 weights: Snow0-Preview-base (Florence-2-large plus a flow-matching action side, pretrained on BridgeData V2 and DROID in 4.1 hours on one GPU), Snow0-Preview-LIBEROplus (the base fine-tuned on LIBERO-plus; the step-40,000 checkpoint of an 80,000-step schedule, evaluated on a fixed 700-task subset) and Snow0-Preview-LIBEROX (the base fine-tuned on LIBERO-X for 80,000 steps, evaluated on the first half of the all-task evaluation). The full LIBERO-plus benchmark was not run."
+type: software
+authors:
+  - {family-names: Kudo, given-names: Kohei}
+license: Apache-2.0
+repository-code: "https://github.com/wideflat/snow0-preview"
+references:
+  - type: article
+    title: "Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks"
+    authors:
+      - {family-names: Xiao, given-names: Bin}
+      - {family-names: Wu, given-names: Haiping}
+      - {family-names: Xu, given-names: Weijian}
+      - {family-names: Dai, given-names: Xiyang}
+      - {family-names: Hu, given-names: Houdong}
+      - {family-names: Lu, given-names: Yumao}
+      - {family-names: Zeng, given-names: Michael}
+      - {family-names: Liu, given-names: Ce}
+      - {family-names: Yuan, given-names: Lu}
+    year: 2023
+    notes: "arXiv:2311.06242"
+    url: "https://arxiv.org/abs/2311.06242"
+  - type: article
+    title: "FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Flow Models"
+    authors:
+      - {family-names: Reuss, given-names: Moritz}
+      - {family-names: Zhou, given-names: Hongyi}
+      - {family-names: Rühle, given-names: Marcel}
+      - {family-names: Yağmurlu, given-names: Ömer Erdinç}
+      - {family-names: Otto, given-names: Fabian}
+      - {family-names: Lioutikov, given-names: Rudolf}
+    year: 2025
+    notes: "9th Annual Conference on Robot Learning (CoRL 2025); arXiv:2509.04996"
+    url: "https://openreview.net/forum?id=JeppaebLRD"
+  - type: article
+    title: "BridgeData V2: A Dataset for Robot Learning at Scale"
+    authors:
+      - {family-names: Walke, given-names: Homer}
+      - {family-names: Black, given-names: Kevin}
+      - {family-names: Lee, given-names: Abraham}
+      - {family-names: Kim, given-names: Moo Jin}
+      - {family-names: Du, given-names: Max}
+      - {family-names: Zheng, given-names: Chongyi}
+      - {family-names: Zhao, given-names: Tony}
+      - {family-names: Hansen-Estruch, given-names: Philippe}
+      - {family-names: Vuong, given-names: Quan}
+      - {family-names: He, given-names: Andre}
+      - {family-names: Myers, given-names: Vivek}
+      - {family-names: Fang, given-names: Kuan}
+      - {family-names: Finn, given-names: Chelsea}
+      - {family-names: Levine, given-names: Sergey}
+    year: 2023
+    notes: "arXiv:2308.12952; pretraining data of Snow0-Preview-base (CC BY 4.0)"
+    url: "https://arxiv.org/abs/2308.12952"
+  - type: article
+    title: "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset"
+    authors:
+      - {family-names: Khazatsky, given-names: Alexander}
+      - {family-names: Pertsch, given-names: Karl}
+      - {family-names: Nair, given-names: Suraj}
+      - {name: "et al. (101 authors in total; see the paper)"}
+    year: 2024
+    notes: "arXiv:2403.12945; pretraining data of Snow0-Preview-base (CC BY 4.0)"
+    url: "https://arxiv.org/abs/2403.12945"
+  - type: article
+    title: "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning"
+    authors:
+      - {family-names: Liu, given-names: Bo}
+      - {family-names: Zhu, given-names: Yifeng}
+      - {family-names: Gao, given-names: Chongkai}
+      - {family-names: Feng, given-names: Yihao}
+      - {family-names: Liu, given-names: Qiang}
+      - {family-names: Zhu, given-names: Yuke}
+      - {family-names: Stone, given-names: Peter}
+    year: 2023
+    notes: "arXiv:2306.03310"
+    url: "https://arxiv.org/abs/2306.03310"
+  - type: article
+    title: "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models"
+    authors:
+      - {family-names: Fei, given-names: Senyu}
+      - {family-names: Wang, given-names: Siyin}
+      - {family-names: Shi, given-names: Junhao}
+      - {family-names: Dai, given-names: Zihao}
+      - {family-names: Cai, given-names: Jikun}
+      - {family-names: Qian, given-names: Pengfang}
+      - {family-names: Ji, given-names: Li}
+      - {family-names: He, given-names: Xinzhe}
+      - {family-names: Zhang, given-names: Shiduo}
+      - {family-names: Fei, given-names: Zhaoye}
+      - {family-names: Fu, given-names: Jinlan}
+      - {family-names: Gong, given-names: Jingjing}
+      - {family-names: Qiu, given-names: Xipeng}
+    year: 2025
+    notes: "arXiv:2510.13626"
+    url: "https://arxiv.org/abs/2510.13626"
+  - type: article
+    title: "LIBERO-X: Robustness Litmus for Vision-Language-Action Models"
+    authors:
+      - {family-names: Wang, given-names: Guodong}
+      - {family-names: Zhang, given-names: Chenkai}
+      - {family-names: Liu, given-names: Qingjie}
+      - {family-names: Zhang, given-names: Jinjin}
+      - {family-names: Cai, given-names: Jiancheng}
+      - {family-names: Liu, given-names: Junjie}
+      - {family-names: Liu, given-names: Xinmin}
+    year: 2026
+    notes: "arXiv:2602.06556; fine-tuning data and benchmark of Snow0-Preview-LIBEROX (CC BY 4.0 dataset)"
+    url: "https://arxiv.org/abs/2602.06556"

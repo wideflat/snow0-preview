@@ -1,0 +1,3848 @@
+{
+  "_comment": "Declared set for check 1b. NOTE: do not build it from the model under test; build it from the header of the pinned safetensors.",
+  "repo_id": "microsoft/Florence-2-base",
+  "revision": "5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
+  "count": 666,
+  "checkpoint_dtype": [
+    "F16"
+  ],
+  "parameter_count": {
+    "F16": 231567705
+  },
+  "policy_projection": "snow0.policies.florence_weights.project_to_checkpoint_namespace",
+  "compare_dtype": "float32",
+  "_resolved": "policy_projection and compare_dtype were fixed on 2026-09-06. policy_prefix was removed: there are 3 target prefixes and the vision side is not even a re-prefixing, so project_to_reference_namespace in a tool that is not part of this release (which strips one prefix) cannot invert it. That tool was written assuming seam A.",
+  "loadable_count": 665,
+  "parameter_reference": {
+    "_comment": "Reference values for check 1c. NOTE: they are not built from the model under test nor from inside a run. The frozen side is computed only from the shapes in this file (the pinned header), and the trainable side is computed arithmetically from the declared width and number of layers (trainable._derivation).",
+    "frozen": {
+      "vision_tower": {
+        "tensors": 400,
+        "parameters": 90368000
+      },
+      "bridge": {
+        "tensors": 5,
+        "parameters": 839168
+      },
+      "language_model": {
+        "tensors": 259,
+        "parameters": 140206848
+      },
+      "total_parameters": 231414016,
+      "parameter_count": 664,
+      "parameter_names": [
+        "backbone.bridge.image_pos_embed.column_embeddings.weight",
+        "backbone.bridge.image_pos_embed.row_embeddings.weight",
+        "backbone.bridge.image_proj_norm.bias",
+        "backbone.bridge.image_proj_norm.weight",
+        "backbone.bridge.image_projection",
+        "backbone.language_model.decoder.embed_positions.weight",
+        "backbone.language_model.decoder.layernorm_embedding.bias",
+        "backbone.language_model.decoder.layernorm_embedding.weight",
+        "backbone.language_model.decoder.layers.0.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.0.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.0.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.0.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.0.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.0.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.0.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.0.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.0.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.0.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.0.fc1.bias",
+        "backbone.language_model.decoder.layers.0.fc1.weight",
+        "backbone.language_model.decoder.layers.0.fc2.bias",
+        "backbone.language_model.decoder.layers.0.fc2.weight",
+        "backbone.language_model.decoder.layers.0.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.0.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.0.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.0.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.0.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.0.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.0.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.0.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.0.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.0.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.0.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.0.self_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.1.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.1.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.1.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.1.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.1.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.1.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.1.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.1.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.1.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.1.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.1.fc1.bias",
+        "backbone.language_model.decoder.layers.1.fc1.weight",
+        "backbone.language_model.decoder.layers.1.fc2.bias",
+        "backbone.language_model.decoder.layers.1.fc2.weight",
+        "backbone.language_model.decoder.layers.1.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.1.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.1.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.1.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.1.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.1.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.1.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.1.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.1.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.1.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.1.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.1.self_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.2.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.2.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.2.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.2.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.2.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.2.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.2.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.2.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.2.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.2.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.2.fc1.bias",
+        "backbone.language_model.decoder.layers.2.fc1.weight",
+        "backbone.language_model.decoder.layers.2.fc2.bias",
+        "backbone.language_model.decoder.layers.2.fc2.weight",
+        "backbone.language_model.decoder.layers.2.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.2.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.2.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.2.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.2.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.2.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.2.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.2.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.2.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.2.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.2.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.2.self_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.3.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.3.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.3.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.3.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.3.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.3.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.3.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.3.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.3.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.3.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.3.fc1.bias",
+        "backbone.language_model.decoder.layers.3.fc1.weight",
+        "backbone.language_model.decoder.layers.3.fc2.bias",
+        "backbone.language_model.decoder.layers.3.fc2.weight",
+        "backbone.language_model.decoder.layers.3.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.3.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.3.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.3.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.3.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.3.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.3.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.3.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.3.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.3.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.3.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.3.self_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.4.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.4.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.4.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.4.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.4.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.4.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.4.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.4.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.4.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.4.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.4.fc1.bias",
+        "backbone.language_model.decoder.layers.4.fc1.weight",
+        "backbone.language_model.decoder.layers.4.fc2.bias",
+        "backbone.language_model.decoder.layers.4.fc2.weight",
+        "backbone.language_model.decoder.layers.4.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.4.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.4.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.4.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.4.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.4.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.4.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.4.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.4.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.4.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.4.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.4.self_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.5.encoder_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.5.encoder_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.5.encoder_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.5.encoder_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.5.encoder_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.5.encoder_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.5.encoder_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.5.encoder_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.5.encoder_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.5.encoder_attn_layer_norm.weight",
+        "backbone.language_model.decoder.layers.5.fc1.bias",
+        "backbone.language_model.decoder.layers.5.fc1.weight",
+        "backbone.language_model.decoder.layers.5.fc2.bias",
+        "backbone.language_model.decoder.layers.5.fc2.weight",
+        "backbone.language_model.decoder.layers.5.final_layer_norm.bias",
+        "backbone.language_model.decoder.layers.5.final_layer_norm.weight",
+        "backbone.language_model.decoder.layers.5.self_attn.k_proj.bias",
+        "backbone.language_model.decoder.layers.5.self_attn.k_proj.weight",
+        "backbone.language_model.decoder.layers.5.self_attn.out_proj.bias",
+        "backbone.language_model.decoder.layers.5.self_attn.out_proj.weight",
+        "backbone.language_model.decoder.layers.5.self_attn.q_proj.bias",
+        "backbone.language_model.decoder.layers.5.self_attn.q_proj.weight",
+        "backbone.language_model.decoder.layers.5.self_attn.v_proj.bias",
+        "backbone.language_model.decoder.layers.5.self_attn.v_proj.weight",
+        "backbone.language_model.decoder.layers.5.self_attn_layer_norm.bias",
+        "backbone.language_model.decoder.layers.5.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.embed_positions.weight",
+        "backbone.language_model.encoder.layernorm_embedding.bias",
+        "backbone.language_model.encoder.layernorm_embedding.weight",
+        "backbone.language_model.encoder.layers.0.fc1.bias",
+        "backbone.language_model.encoder.layers.0.fc1.weight",
+        "backbone.language_model.encoder.layers.0.fc2.bias",
+        "backbone.language_model.encoder.layers.0.fc2.weight",
+        "backbone.language_model.encoder.layers.0.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.0.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.0.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.0.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.0.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.0.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.0.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.0.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.0.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.0.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.0.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.0.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.layers.1.fc1.bias",
+        "backbone.language_model.encoder.layers.1.fc1.weight",
+        "backbone.language_model.encoder.layers.1.fc2.bias",
+        "backbone.language_model.encoder.layers.1.fc2.weight",
+        "backbone.language_model.encoder.layers.1.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.1.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.1.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.1.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.1.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.1.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.1.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.1.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.1.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.1.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.1.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.1.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.layers.2.fc1.bias",
+        "backbone.language_model.encoder.layers.2.fc1.weight",
+        "backbone.language_model.encoder.layers.2.fc2.bias",
+        "backbone.language_model.encoder.layers.2.fc2.weight",
+        "backbone.language_model.encoder.layers.2.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.2.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.2.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.2.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.2.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.2.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.2.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.2.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.2.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.2.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.2.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.2.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.layers.3.fc1.bias",
+        "backbone.language_model.encoder.layers.3.fc1.weight",
+        "backbone.language_model.encoder.layers.3.fc2.bias",
+        "backbone.language_model.encoder.layers.3.fc2.weight",
+        "backbone.language_model.encoder.layers.3.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.3.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.3.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.3.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.3.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.3.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.3.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.3.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.3.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.3.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.3.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.3.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.layers.4.fc1.bias",
+        "backbone.language_model.encoder.layers.4.fc1.weight",
+        "backbone.language_model.encoder.layers.4.fc2.bias",
+        "backbone.language_model.encoder.layers.4.fc2.weight",
+        "backbone.language_model.encoder.layers.4.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.4.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.4.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.4.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.4.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.4.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.4.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.4.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.4.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.4.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.4.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.4.self_attn_layer_norm.weight",
+        "backbone.language_model.encoder.layers.5.fc1.bias",
+        "backbone.language_model.encoder.layers.5.fc1.weight",
+        "backbone.language_model.encoder.layers.5.fc2.bias",
+        "backbone.language_model.encoder.layers.5.fc2.weight",
+        "backbone.language_model.encoder.layers.5.final_layer_norm.bias",
+        "backbone.language_model.encoder.layers.5.final_layer_norm.weight",
+        "backbone.language_model.encoder.layers.5.self_attn.k_proj.bias",
+        "backbone.language_model.encoder.layers.5.self_attn.k_proj.weight",
+        "backbone.language_model.encoder.layers.5.self_attn.out_proj.bias",
+        "backbone.language_model.encoder.layers.5.self_attn.out_proj.weight",
+        "backbone.language_model.encoder.layers.5.self_attn.q_proj.bias",
+        "backbone.language_model.encoder.layers.5.self_attn.q_proj.weight",
+        "backbone.language_model.encoder.layers.5.self_attn.v_proj.bias",
+        "backbone.language_model.encoder.layers.5.self_attn.v_proj.weight",
+        "backbone.language_model.encoder.layers.5.self_attn_layer_norm.bias",
+        "backbone.language_model.encoder.layers.5.self_attn_layer_norm.weight",
+        "backbone.language_model.shared.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.0.blocks.0.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.0.blocks.0.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.1.blocks.0.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.1.blocks.0.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.1.downsample.conv.bias",
+        "backbone.vision_tower.stages.1.downsample.conv.weight",
+        "backbone.vision_tower.stages.1.downsample.norm.bias",
+        "backbone.vision_tower.stages.1.downsample.norm.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.0.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.0.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.1.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.1.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.2.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.2.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.3.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.3.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.4.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.4.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.5.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.5.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.6.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.6.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.7.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.7.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.8.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.2.blocks.8.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.2.downsample.conv.bias",
+        "backbone.vision_tower.stages.2.downsample.conv.weight",
+        "backbone.vision_tower.stages.2.downsample.norm.bias",
+        "backbone.vision_tower.stages.2.downsample.norm.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.attn.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.attn.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.norm1.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.norm1.weight",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.norm2.bias",
+        "backbone.vision_tower.stages.3.blocks.0.channel_block.norm2.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.attn.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.attn.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.attn.qkv.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.attn.qkv.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.cpe1.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.cpe1.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.cpe2.proj.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.cpe2.proj.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.mlp.fc1.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.mlp.fc1.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.mlp.fc2.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.mlp.fc2.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.norm1.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.norm1.weight",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.norm2.bias",
+        "backbone.vision_tower.stages.3.blocks.0.spatial_block.norm2.weight",
+        "backbone.vision_tower.stages.3.downsample.conv.bias",
+        "backbone.vision_tower.stages.3.downsample.conv.weight",
+        "backbone.vision_tower.stages.3.downsample.norm.bias",
+        "backbone.vision_tower.stages.3.downsample.norm.weight",
+        "backbone.vision_tower.stem.conv.bias",
+        "backbone.vision_tower.stem.conv.weight",
+        "backbone.vision_tower.stem.norm.bias",
+        "backbone.vision_tower.stem.norm.weight"
+      ],
+      "_names_note": "The source is \"declared set -> checkpoint_to_backbone_names\", not the model. In a self-review on 2026-09-07 (M-1) it was pointed out that the frozen-side reference values for check 1c had been built inside the run by calling the same mapping, so they were moved to a committed list. To be honest, though, this does not remove the circularity: the frozen-side names in the policy namespace cannot be written without going through the mapping. **What is independent is the count (derived from the header) and the result of checking the mapping itself against the model implementation (a tool that is not part of this release).** The value of this list is that it lets us notice when either the mapping or the model changes."
+    },
+    "buffers": {
+      "tensors": 1,
+      "elements": 102400,
+      "names": [
+        "visual_temporal_embed.pos_idx_to_embed"
+      ]
+    },
+    "not_loaded": {
+      "tensors": 1,
+      "parameters": 51289,
+      "names": [
+        "language_model.final_logits_bias"
+      ]
+    },
+    "identity": "frozen.total_parameters + buffers.elements + not_loaded.parameters == parameter_count.F16",
+    "trainable": {
+      "module": "snow0.policies.flow_expert.FlowExpert",
+      "architecture": {
+        "state_dim": 8,
+        "action_dim": 7,
+        "chunk_size": 50,
+        "hidden_size": 512,
+        "num_layers": 4,
+        "num_heads": 8
+      },
+      "parameters": 17774087,
+      "_derivation": "NOTE: not a value measured from the model. It is computed arithmetically from the declared width and number of layers: 1 layer = 8w^2 + 2*w*ff + ff + 15w (w=hidden_size, ff=4w), plus the feature/state/action projections, chunk positions, time projection, output norm and velocity head. A test that is not part of this release checks this formula against the constructed model.",
+      "_not_frozen_by_spec": "hidden_size / num_layers / num_heads are not values frozen by the spec. The spec did not specify them, so they were decided on 2026-09-06 (the smaller option was taken; the reason is in the comment on FLORENCE2_LIBERO_POLICY in snow0/policies/florence_policy.py). If they change, this reference value changes with them.",
+      "_state_dim_source": "state_dim = 8 is observation.state in meta/info.json of lerobot/libero @ a1aaacb. What the spec put outside stage 1 was the \"breakdown\" of the state, not its dimension.",
+      "parameter_count": 87,
+      "parameter_names": [
+        "expert.action_projection.bias",
+        "expert.action_projection.weight",
+        "expert.blocks.layers.0.linear1.bias",
+        "expert.blocks.layers.0.linear1.weight",
+        "expert.blocks.layers.0.linear2.bias",
+        "expert.blocks.layers.0.linear2.weight",
+        "expert.blocks.layers.0.multihead_attn.in_proj_bias",
+        "expert.blocks.layers.0.multihead_attn.in_proj_weight",
+        "expert.blocks.layers.0.multihead_attn.out_proj.bias",
+        "expert.blocks.layers.0.multihead_attn.out_proj.weight",
+        "expert.blocks.layers.0.norm1.bias",
+        "expert.blocks.layers.0.norm1.weight",
+        "expert.blocks.layers.0.norm2.bias",
+        "expert.blocks.layers.0.norm2.weight",
+        "expert.blocks.layers.0.norm3.bias",
+        "expert.blocks.layers.0.norm3.weight",
+        "expert.blocks.layers.0.self_attn.in_proj_bias",
+        "expert.blocks.layers.0.self_attn.in_proj_weight",
+        "expert.blocks.layers.0.self_attn.out_proj.bias",
+        "expert.blocks.layers.0.self_attn.out_proj.weight",
+        "expert.blocks.layers.1.linear1.bias",
+        "expert.blocks.layers.1.linear1.weight",
+        "expert.blocks.layers.1.linear2.bias",
+        "expert.blocks.layers.1.linear2.weight",
+        "expert.blocks.layers.1.multihead_attn.in_proj_bias",
+        "expert.blocks.layers.1.multihead_attn.in_proj_weight",
+        "expert.blocks.layers.1.multihead_attn.out_proj.bias",
+        "expert.blocks.layers.1.multihead_attn.out_proj.weight",
+        "expert.blocks.layers.1.norm1.bias",
+        "expert.blocks.layers.1.norm1.weight",
+        "expert.blocks.layers.1.norm2.bias",
+        "expert.blocks.layers.1.norm2.weight",
+        "expert.blocks.layers.1.norm3.bias",
+        "expert.blocks.layers.1.norm3.weight",
+        "expert.blocks.layers.1.self_attn.in_proj_bias",
+        "expert.blocks.layers.1.self_attn.in_proj_weight",
+        "expert.blocks.layers.1.self_attn.out_proj.bias",
+        "expert.blocks.layers.1.self_attn.out_proj.weight",
+        "expert.blocks.layers.2.linear1.bias",
+        "expert.blocks.layers.2.linear1.weight",
+        "expert.blocks.layers.2.linear2.bias",
+        "expert.blocks.layers.2.linear2.weight",
+        "expert.blocks.layers.2.multihead_attn.in_proj_bias",
+        "expert.blocks.layers.2.multihead_attn.in_proj_weight",
+        "expert.blocks.layers.2.multihead_attn.out_proj.bias",
+        "expert.blocks.layers.2.multihead_attn.out_proj.weight",
+        "expert.blocks.layers.2.norm1.bias",
+        "expert.blocks.layers.2.norm1.weight",
+        "expert.blocks.layers.2.norm2.bias",
+        "expert.blocks.layers.2.norm2.weight",
+        "expert.blocks.layers.2.norm3.bias",
+        "expert.blocks.layers.2.norm3.weight",
+        "expert.blocks.layers.2.self_attn.in_proj_bias",
+        "expert.blocks.layers.2.self_attn.in_proj_weight",
+        "expert.blocks.layers.2.self_attn.out_proj.bias",
+        "expert.blocks.layers.2.self_attn.out_proj.weight",
+        "expert.blocks.layers.3.linear1.bias",
+        "expert.blocks.layers.3.linear1.weight",
+        "expert.blocks.layers.3.linear2.bias",
+        "expert.blocks.layers.3.linear2.weight",
+        "expert.blocks.layers.3.multihead_attn.in_proj_bias",
+        "expert.blocks.layers.3.multihead_attn.in_proj_weight",
+        "expert.blocks.layers.3.multihead_attn.out_proj.bias",
+        "expert.blocks.layers.3.multihead_attn.out_proj.weight",
+        "expert.blocks.layers.3.norm1.bias",
+        "expert.blocks.layers.3.norm1.weight",
+        "expert.blocks.layers.3.norm2.bias",
+        "expert.blocks.layers.3.norm2.weight",
+        "expert.blocks.layers.3.norm3.bias",
+        "expert.blocks.layers.3.norm3.weight",
+        "expert.blocks.layers.3.self_attn.in_proj_bias",
+        "expert.blocks.layers.3.self_attn.in_proj_weight",
+        "expert.blocks.layers.3.self_attn.out_proj.bias",
+        "expert.blocks.layers.3.self_attn.out_proj.weight",
+        "expert.chunk_positions",
+        "expert.feature_projection.bias",
+        "expert.feature_projection.weight",
+        "expert.output_norm.bias",
+        "expert.output_norm.weight",
+        "expert.state_projection.bias",
+        "expert.state_projection.weight",
+        "expert.time_projection.0.bias",
+        "expert.time_projection.0.weight",
+        "expert.time_projection.2.bias",
+        "expert.time_projection.2.weight",
+        "expert.velocity_head.bias",
+        "expert.velocity_head.weight"
+      ],
+      "_names_note": "NOTE: committed here so that, when check 1c is run on a VM, the training-side names are not built from the model under test. These are names determined by the declared architecture, and they change if the width or number of layers changes (this list changes with them)."
+    },
+    "total_parameters": 249188103
+  },
+  "tensors": [
+    "image_pos_embed.column_embeddings.weight",
+    "image_pos_embed.row_embeddings.weight",
+    "image_proj_norm.bias",
+    "image_proj_norm.weight",
+    "image_projection",
+    "language_model.final_logits_bias",
+    "language_model.model.decoder.embed_positions.weight",
+    "language_model.model.decoder.layernorm_embedding.bias",
+    "language_model.model.decoder.layernorm_embedding.weight",
+    "language_model.model.decoder.layers.0.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.0.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.0.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.0.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.0.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.0.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.0.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.0.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.0.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.0.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.0.fc1.bias",
+    "language_model.model.decoder.layers.0.fc1.weight",
+    "language_model.model.decoder.layers.0.fc2.bias",
+    "language_model.model.decoder.layers.0.fc2.weight",
+    "language_model.model.decoder.layers.0.final_layer_norm.bias",
+    "language_model.model.decoder.layers.0.final_layer_norm.weight",
+    "language_model.model.decoder.layers.0.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.0.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.0.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.0.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.0.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.0.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.0.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.0.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.0.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.0.self_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.1.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.1.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.1.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.1.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.1.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.1.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.1.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.1.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.1.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.1.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.1.fc1.bias",
+    "language_model.model.decoder.layers.1.fc1.weight",
+    "language_model.model.decoder.layers.1.fc2.bias",
+    "language_model.model.decoder.layers.1.fc2.weight",
+    "language_model.model.decoder.layers.1.final_layer_norm.bias",
+    "language_model.model.decoder.layers.1.final_layer_norm.weight",
+    "language_model.model.decoder.layers.1.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.1.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.1.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.1.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.1.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.1.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.1.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.1.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.1.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.1.self_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.2.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.2.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.2.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.2.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.2.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.2.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.2.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.2.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.2.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.2.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.2.fc1.bias",
+    "language_model.model.decoder.layers.2.fc1.weight",
+    "language_model.model.decoder.layers.2.fc2.bias",
+    "language_model.model.decoder.layers.2.fc2.weight",
+    "language_model.model.decoder.layers.2.final_layer_norm.bias",
+    "language_model.model.decoder.layers.2.final_layer_norm.weight",
+    "language_model.model.decoder.layers.2.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.2.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.2.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.2.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.2.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.2.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.2.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.2.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.2.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.2.self_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.3.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.3.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.3.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.3.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.3.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.3.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.3.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.3.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.3.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.3.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.3.fc1.bias",
+    "language_model.model.decoder.layers.3.fc1.weight",
+    "language_model.model.decoder.layers.3.fc2.bias",
+    "language_model.model.decoder.layers.3.fc2.weight",
+    "language_model.model.decoder.layers.3.final_layer_norm.bias",
+    "language_model.model.decoder.layers.3.final_layer_norm.weight",
+    "language_model.model.decoder.layers.3.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.3.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.3.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.3.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.3.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.3.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.3.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.3.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.3.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.3.self_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.4.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.4.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.4.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.4.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.4.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.4.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.4.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.4.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.4.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.4.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.4.fc1.bias",
+    "language_model.model.decoder.layers.4.fc1.weight",
+    "language_model.model.decoder.layers.4.fc2.bias",
+    "language_model.model.decoder.layers.4.fc2.weight",
+    "language_model.model.decoder.layers.4.final_layer_norm.bias",
+    "language_model.model.decoder.layers.4.final_layer_norm.weight",
+    "language_model.model.decoder.layers.4.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.4.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.4.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.4.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.4.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.4.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.4.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.4.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.4.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.4.self_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.5.encoder_attn.k_proj.bias",
+    "language_model.model.decoder.layers.5.encoder_attn.k_proj.weight",
+    "language_model.model.decoder.layers.5.encoder_attn.out_proj.bias",
+    "language_model.model.decoder.layers.5.encoder_attn.out_proj.weight",
+    "language_model.model.decoder.layers.5.encoder_attn.q_proj.bias",
+    "language_model.model.decoder.layers.5.encoder_attn.q_proj.weight",
+    "language_model.model.decoder.layers.5.encoder_attn.v_proj.bias",
+    "language_model.model.decoder.layers.5.encoder_attn.v_proj.weight",
+    "language_model.model.decoder.layers.5.encoder_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.5.encoder_attn_layer_norm.weight",
+    "language_model.model.decoder.layers.5.fc1.bias",
+    "language_model.model.decoder.layers.5.fc1.weight",
+    "language_model.model.decoder.layers.5.fc2.bias",
+    "language_model.model.decoder.layers.5.fc2.weight",
+    "language_model.model.decoder.layers.5.final_layer_norm.bias",
+    "language_model.model.decoder.layers.5.final_layer_norm.weight",
+    "language_model.model.decoder.layers.5.self_attn.k_proj.bias",
+    "language_model.model.decoder.layers.5.self_attn.k_proj.weight",
+    "language_model.model.decoder.layers.5.self_attn.out_proj.bias",
+    "language_model.model.decoder.layers.5.self_attn.out_proj.weight",
+    "language_model.model.decoder.layers.5.self_attn.q_proj.bias",
+    "language_model.model.decoder.layers.5.self_attn.q_proj.weight",
+    "language_model.model.decoder.layers.5.self_attn.v_proj.bias",
+    "language_model.model.decoder.layers.5.self_attn.v_proj.weight",
+    "language_model.model.decoder.layers.5.self_attn_layer_norm.bias",
+    "language_model.model.decoder.layers.5.self_attn_layer_norm.weight",
+    "language_model.model.encoder.embed_positions.weight",
+    "language_model.model.encoder.layernorm_embedding.bias",
+    "language_model.model.encoder.layernorm_embedding.weight",
+    "language_model.model.encoder.layers.0.fc1.bias",
+    "language_model.model.encoder.layers.0.fc1.weight",
+    "language_model.model.encoder.layers.0.fc2.bias",
+    "language_model.model.encoder.layers.0.fc2.weight",
+    "language_model.model.encoder.layers.0.final_layer_norm.bias",
+    "language_model.model.encoder.layers.0.final_layer_norm.weight",
+    "language_model.model.encoder.layers.0.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.0.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.0.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.0.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.0.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.0.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.0.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.0.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.0.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.0.self_attn_layer_norm.weight",
+    "language_model.model.encoder.layers.1.fc1.bias",
+    "language_model.model.encoder.layers.1.fc1.weight",
+    "language_model.model.encoder.layers.1.fc2.bias",
+    "language_model.model.encoder.layers.1.fc2.weight",
+    "language_model.model.encoder.layers.1.final_layer_norm.bias",
+    "language_model.model.encoder.layers.1.final_layer_norm.weight",
+    "language_model.model.encoder.layers.1.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.1.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.1.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.1.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.1.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.1.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.1.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.1.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.1.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.1.self_attn_layer_norm.weight",
+    "language_model.model.encoder.layers.2.fc1.bias",
+    "language_model.model.encoder.layers.2.fc1.weight",
+    "language_model.model.encoder.layers.2.fc2.bias",
+    "language_model.model.encoder.layers.2.fc2.weight",
+    "language_model.model.encoder.layers.2.final_layer_norm.bias",
+    "language_model.model.encoder.layers.2.final_layer_norm.weight",
+    "language_model.model.encoder.layers.2.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.2.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.2.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.2.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.2.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.2.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.2.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.2.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.2.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.2.self_attn_layer_norm.weight",
+    "language_model.model.encoder.layers.3.fc1.bias",
+    "language_model.model.encoder.layers.3.fc1.weight",
+    "language_model.model.encoder.layers.3.fc2.bias",
+    "language_model.model.encoder.layers.3.fc2.weight",
+    "language_model.model.encoder.layers.3.final_layer_norm.bias",
+    "language_model.model.encoder.layers.3.final_layer_norm.weight",
+    "language_model.model.encoder.layers.3.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.3.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.3.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.3.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.3.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.3.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.3.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.3.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.3.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.3.self_attn_layer_norm.weight",
+    "language_model.model.encoder.layers.4.fc1.bias",
+    "language_model.model.encoder.layers.4.fc1.weight",
+    "language_model.model.encoder.layers.4.fc2.bias",
+    "language_model.model.encoder.layers.4.fc2.weight",
+    "language_model.model.encoder.layers.4.final_layer_norm.bias",
+    "language_model.model.encoder.layers.4.final_layer_norm.weight",
+    "language_model.model.encoder.layers.4.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.4.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.4.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.4.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.4.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.4.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.4.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.4.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.4.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.4.self_attn_layer_norm.weight",
+    "language_model.model.encoder.layers.5.fc1.bias",
+    "language_model.model.encoder.layers.5.fc1.weight",
+    "language_model.model.encoder.layers.5.fc2.bias",
+    "language_model.model.encoder.layers.5.fc2.weight",
+    "language_model.model.encoder.layers.5.final_layer_norm.bias",
+    "language_model.model.encoder.layers.5.final_layer_norm.weight",
+    "language_model.model.encoder.layers.5.self_attn.k_proj.bias",
+    "language_model.model.encoder.layers.5.self_attn.k_proj.weight",
+    "language_model.model.encoder.layers.5.self_attn.out_proj.bias",
+    "language_model.model.encoder.layers.5.self_attn.out_proj.weight",
+    "language_model.model.encoder.layers.5.self_attn.q_proj.bias",
+    "language_model.model.encoder.layers.5.self_attn.q_proj.weight",
+    "language_model.model.encoder.layers.5.self_attn.v_proj.bias",
+    "language_model.model.encoder.layers.5.self_attn.v_proj.weight",
+    "language_model.model.encoder.layers.5.self_attn_layer_norm.bias",
+    "language_model.model.encoder.layers.5.self_attn_layer_norm.weight",
+    "language_model.model.shared.weight",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.0.0.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.0.0.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.0.0.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.0.0.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.0.0.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.0.0.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.0.0.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.0.0.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.0.0.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.0.0.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.0.0.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.0.0.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.0.0.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.0.0.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.1.0.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.1.0.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.1.0.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.1.0.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.1.0.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.1.0.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.1.0.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.1.0.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.1.0.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.1.0.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.1.0.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.1.0.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.1.0.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.1.0.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.0.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.0.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.0.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.0.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.0.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.0.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.0.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.0.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.0.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.0.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.0.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.0.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.0.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.0.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.1.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.1.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.1.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.1.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.1.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.1.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.1.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.1.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.1.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.1.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.1.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.1.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.1.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.1.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.2.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.2.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.2.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.2.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.2.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.2.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.2.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.2.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.2.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.2.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.2.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.2.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.2.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.2.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.3.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.3.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.3.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.3.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.3.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.3.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.3.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.3.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.3.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.3.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.3.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.3.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.3.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.3.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.4.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.4.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.4.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.4.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.4.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.4.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.4.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.4.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.4.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.4.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.4.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.4.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.4.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.4.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.5.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.5.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.5.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.5.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.5.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.5.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.5.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.5.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.5.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.5.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.5.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.5.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.5.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.5.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.6.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.6.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.6.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.6.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.6.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.6.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.6.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.6.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.6.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.6.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.6.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.6.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.6.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.6.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.7.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.7.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.7.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.7.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.7.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.7.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.7.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.7.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.7.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.7.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.7.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.7.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.7.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.7.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.2.8.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.2.8.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.8.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.8.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.8.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.8.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.2.8.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.2.8.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.2.8.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.2.8.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.2.8.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.2.8.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.2.8.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.2.8.spatial_block.window_attn.norm.weight",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.proj.bias",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.proj.weight",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.qkv.bias",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.qkv.weight",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.norm.bias",
+    "vision_tower.blocks.3.0.channel_block.channel_attn.norm.weight",
+    "vision_tower.blocks.3.0.channel_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.3.0.channel_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.3.0.channel_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.3.0.channel_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.3.0.channel_block.ffn.norm.bias",
+    "vision_tower.blocks.3.0.channel_block.ffn.norm.weight",
+    "vision_tower.blocks.3.0.spatial_block.conv1.fn.dw.bias",
+    "vision_tower.blocks.3.0.spatial_block.conv1.fn.dw.weight",
+    "vision_tower.blocks.3.0.spatial_block.conv2.fn.dw.bias",
+    "vision_tower.blocks.3.0.spatial_block.conv2.fn.dw.weight",
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc1.bias",
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc1.weight",
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc2.bias",
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc2.weight",
+    "vision_tower.blocks.3.0.spatial_block.ffn.norm.bias",
+    "vision_tower.blocks.3.0.spatial_block.ffn.norm.weight",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.proj.bias",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.proj.weight",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.qkv.bias",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.qkv.weight",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.norm.bias",
+    "vision_tower.blocks.3.0.spatial_block.window_attn.norm.weight",
+    "vision_tower.convs.0.norm.bias",
+    "vision_tower.convs.0.norm.weight",
+    "vision_tower.convs.0.proj.bias",
+    "vision_tower.convs.0.proj.weight",
+    "vision_tower.convs.1.norm.bias",
+    "vision_tower.convs.1.norm.weight",
+    "vision_tower.convs.1.proj.bias",
+    "vision_tower.convs.1.proj.weight",
+    "vision_tower.convs.2.norm.bias",
+    "vision_tower.convs.2.norm.weight",
+    "vision_tower.convs.2.proj.bias",
+    "vision_tower.convs.2.proj.weight",
+    "vision_tower.convs.3.norm.bias",
+    "vision_tower.convs.3.norm.weight",
+    "vision_tower.convs.3.proj.bias",
+    "vision_tower.convs.3.proj.weight",
+    "visual_temporal_embed.pos_idx_to_embed"
+  ],
+  "shapes": {
+    "image_pos_embed.column_embeddings.weight": [
+      50,
+      512
+    ],
+    "image_pos_embed.row_embeddings.weight": [
+      50,
+      512
+    ],
+    "image_proj_norm.bias": [
+      768
+    ],
+    "image_proj_norm.weight": [
+      768
+    ],
+    "image_projection": [
+      1024,
+      768
+    ],
+    "language_model.final_logits_bias": [
+      1,
+      51289
+    ],
+    "language_model.model.decoder.embed_positions.weight": [
+      1026,
+      768
+    ],
+    "language_model.model.decoder.layernorm_embedding.bias": [
+      768
+    ],
+    "language_model.model.decoder.layernorm_embedding.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.0.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.0.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.0.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.0.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.1.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.1.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.1.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.1.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.2.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.2.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.2.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.2.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.3.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.3.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.3.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.3.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.4.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.4.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.4.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.4.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.encoder_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.fc1.bias": [
+      3072
+    ],
+    "language_model.model.decoder.layers.5.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.decoder.layers.5.fc2.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.decoder.layers.5.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.decoder.layers.5.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.embed_positions.weight": [
+      1026,
+      768
+    ],
+    "language_model.model.encoder.layernorm_embedding.bias": [
+      768
+    ],
+    "language_model.model.encoder.layernorm_embedding.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.0.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.0.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.0.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.0.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.1.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.1.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.1.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.1.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.2.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.2.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.2.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.2.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.3.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.3.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.3.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.3.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.4.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.4.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.4.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.4.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.fc1.bias": [
+      3072
+    ],
+    "language_model.model.encoder.layers.5.fc1.weight": [
+      3072,
+      768
+    ],
+    "language_model.model.encoder.layers.5.fc2.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.fc2.weight": [
+      768,
+      3072
+    ],
+    "language_model.model.encoder.layers.5.final_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.final_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.k_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.k_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.out_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.out_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.q_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.q_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.v_proj.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn.v_proj.weight": [
+      768,
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn_layer_norm.bias": [
+      768
+    ],
+    "language_model.model.encoder.layers.5.self_attn_layer_norm.weight": [
+      768
+    ],
+    "language_model.model.shared.weight": [
+      51289,
+      768
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.weight": [
+      128,
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.qkv.bias": [
+      384
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.fn.qkv.weight": [
+      384,
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.norm.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.channel_attn.norm.weight": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.conv1.fn.dw.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.conv1.fn.dw.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.0.0.channel_block.conv2.fn.dw.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.conv2.fn.dw.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc1.bias": [
+      512
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc1.weight": [
+      512,
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc2.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.fn.net.fc2.weight": [
+      128,
+      512
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.norm.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.channel_block.ffn.norm.weight": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.conv1.fn.dw.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.conv1.fn.dw.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.0.0.spatial_block.conv2.fn.dw.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.conv2.fn.dw.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc1.bias": [
+      512
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc1.weight": [
+      512,
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc2.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.fn.net.fc2.weight": [
+      128,
+      512
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.norm.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.ffn.norm.weight": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.proj.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.proj.weight": [
+      128,
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.qkv.bias": [
+      384
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.fn.qkv.weight": [
+      384,
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.norm.bias": [
+      128
+    ],
+    "vision_tower.blocks.0.0.spatial_block.window_attn.norm.weight": [
+      128
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.proj.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.proj.weight": [
+      256,
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.qkv.bias": [
+      768
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.fn.qkv.weight": [
+      768,
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.norm.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.channel_attn.norm.weight": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.conv1.fn.dw.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.conv1.fn.dw.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.1.0.channel_block.conv2.fn.dw.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.conv2.fn.dw.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc1.bias": [
+      1024
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc1.weight": [
+      1024,
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc2.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.fn.net.fc2.weight": [
+      256,
+      1024
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.norm.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.channel_block.ffn.norm.weight": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.conv1.fn.dw.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.conv1.fn.dw.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.1.0.spatial_block.conv2.fn.dw.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.conv2.fn.dw.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc1.bias": [
+      1024
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc1.weight": [
+      1024,
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc2.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.fn.net.fc2.weight": [
+      256,
+      1024
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.norm.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.ffn.norm.weight": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.proj.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.proj.weight": [
+      256,
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.qkv.bias": [
+      768
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.fn.qkv.weight": [
+      768,
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.norm.bias": [
+      256
+    ],
+    "vision_tower.blocks.1.0.spatial_block.window_attn.norm.weight": [
+      256
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.0.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.0.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.0.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.1.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.1.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.1.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.2.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.2.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.2.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.3.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.3.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.3.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.4.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.4.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.4.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.5.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.5.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.5.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.6.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.6.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.6.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.7.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.7.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.7.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.channel_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.8.channel_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.channel_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.conv1.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.conv1.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.8.spatial_block.conv2.fn.dw.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.conv2.fn.dw.weight": [
+      512,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc1.bias": [
+      2048
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc1.weight": [
+      2048,
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc2.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.fn.net.fc2.weight": [
+      512,
+      2048
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.ffn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.proj.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.proj.weight": [
+      512,
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.qkv.bias": [
+      1536
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.fn.qkv.weight": [
+      1536,
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.norm.bias": [
+      512
+    ],
+    "vision_tower.blocks.2.8.spatial_block.window_attn.norm.weight": [
+      512
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.proj.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.proj.weight": [
+      1024,
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.qkv.bias": [
+      3072
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.fn.qkv.weight": [
+      3072,
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.norm.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.channel_attn.norm.weight": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.conv1.fn.dw.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.conv1.fn.dw.weight": [
+      1024,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.3.0.channel_block.conv2.fn.dw.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.conv2.fn.dw.weight": [
+      1024,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc1.bias": [
+      4096
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc1.weight": [
+      4096,
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc2.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.fn.net.fc2.weight": [
+      1024,
+      4096
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.norm.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.channel_block.ffn.norm.weight": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.conv1.fn.dw.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.conv1.fn.dw.weight": [
+      1024,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.3.0.spatial_block.conv2.fn.dw.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.conv2.fn.dw.weight": [
+      1024,
+      1,
+      3,
+      3
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc1.bias": [
+      4096
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc1.weight": [
+      4096,
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc2.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.fn.net.fc2.weight": [
+      1024,
+      4096
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.norm.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.ffn.norm.weight": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.proj.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.proj.weight": [
+      1024,
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.qkv.bias": [
+      3072
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.fn.qkv.weight": [
+      3072,
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.norm.bias": [
+      1024
+    ],
+    "vision_tower.blocks.3.0.spatial_block.window_attn.norm.weight": [
+      1024
+    ],
+    "vision_tower.convs.0.norm.bias": [
+      128
+    ],
+    "vision_tower.convs.0.norm.weight": [
+      128
+    ],
+    "vision_tower.convs.0.proj.bias": [
+      128
+    ],
+    "vision_tower.convs.0.proj.weight": [
+      128,
+      3,
+      7,
+      7
+    ],
+    "vision_tower.convs.1.norm.bias": [
+      128
+    ],
+    "vision_tower.convs.1.norm.weight": [
+      128
+    ],
+    "vision_tower.convs.1.proj.bias": [
+      256
+    ],
+    "vision_tower.convs.1.proj.weight": [
+      256,
+      128,
+      3,
+      3
+    ],
+    "vision_tower.convs.2.norm.bias": [
+      256
+    ],
+    "vision_tower.convs.2.norm.weight": [
+      256
+    ],
+    "vision_tower.convs.2.proj.bias": [
+      512
+    ],
+    "vision_tower.convs.2.proj.weight": [
+      512,
+      256,
+      3,
+      3
+    ],
+    "vision_tower.convs.3.norm.bias": [
+      512
+    ],
+    "vision_tower.convs.3.norm.weight": [
+      512
+    ],
+    "vision_tower.convs.3.proj.bias": [
+      1024
+    ],
+    "vision_tower.convs.3.proj.weight": [
+      1024,
+      512,
+      3,
+      3
+    ],
+    "visual_temporal_embed.pos_idx_to_embed": [
+      100,
+      1024
+    ]
+  }
+}

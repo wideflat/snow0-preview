@@ -1,0 +1,21 @@
+{
+  "what": "Load test of the released Snow0-Preview-LIBEROplus weights (step 40,000) with the model card's quick start: shape and finiteness, the same input gives the same action (sampler noise fixed with policy.reseed()), the front/wrist keys give exactly the action of the declared image/image2 keys (the saved preprocessor rename works), and different images give a different action (the images are used). It does not look at whether the action is good. Same checks as quickstart_check_80k.json.",
+  "weights": {
+    "model_safetensors_sha256": "e7d7c2e36eed75d849730918cb710324e464ab1eb78625be90b1fb0dd81d0e25",
+    "bytes": 3700156652
+  },
+  "tool": "tools/quickstart_check.py",
+  "environment": "Mac (arm64), Python 3.12, lerobot 0.6.2, torch 2.11.0, device=cpu, compile_mode=none. The weights were downloaded from our storage and the sha256 of model.safetensors was checked against the sha256 recorded when the checkpoint was uploaded.",
+  "command": "PYTHONPATH=. python3 -m tools.quickstart_check <pretrained_model>",
+  "result": {
+    "action_shape": [1, 7],
+    "finite": true,
+    "same_input_max_abs_diff": 0.0,
+    "front_wrist_keys_max_abs_diff": 0.0,
+    "other_images_max_abs_diff": 0.06244021654129028,
+    "min": -0.3045310378074646,
+    "max": 0.9483282566070557
+  },
+  "limits": "Random input. Loading from the Hugging Face repository can only be checked after the upload. A check on a clean Linux machine was done separately for the earlier release candidate (see docs/REPRODUCE.md); it was not repeated for these weights.",
+  "files_in_pretrained_model": "9 files: config.json, model.safetensors, policy_preprocessor.json, policy_postprocessor.json (with their state files), tokenizer/ and train_config.json. train_config.json contains internal paths of the training machine (dataset root, pretrained_path, output_dir). It contains no personal data, keys, bucket names or account ids (checked with grep)."
+}

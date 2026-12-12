@@ -1,0 +1,39 @@
+# Evaluation environment for LIBERO-X (client side). It is a separate image from the M1 training / server environment (docker/Dockerfile.train).
+# Why separate: LIBERO-X pins old versions (python 3.9, robosuite 1.4.0, mujoco 2.3.0, torch 1.11, numpy 1.22, ... see its requirements.txt), which cannot live together with the training environment (python 3.12, mujoco 3.3.7).
+# The training environment's pip freeze is checked line by line against a recorded one, so not touching that environment was decided first.
+#
+# Contents: in a python 3.9 virtualenv /opt/venvx (the standalone python that uv fetches), the code of meituan/LIBERO-X (pinned revision), its requirements.txt, and openpi-client.
+#   Only torch is the CPU wheel (the evaluation client uses `torch.load` only to read the init files; M1's inference runs on the GPU on the server side).
+#   ~/.libero/config.yaml is created first: LIBERO's `__init__` waits for interactive `input()` if it is missing (which would hang in a container).
+# Rendering defaults to EGL (a GPU machine). On a CPU machine pass `-e MUJOCO_GL=osmesa -e PYOPENGL_PLATFORM=osmesa`.
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    MUJOCO_GL=egl \
+    PYOPENGL_PLATFORM=egl \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
+    VIRTUAL_ENV=/opt/venvx \
+    PATH=/opt/venvx/bin:$PATH
+
+# egl_probe (pulled in by robomimic) is a C extension built with CMake and needs the EGL headers. libosmesa6 is for checking on a CPU machine. ffmpeg is for imageio's mp4 output.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential cmake git curl ca-certificates python3-pip \
+        libegl1 libegl-dev libgl1 libgl1-mesa-dev libglib2.0-0 libosmesa6 libglfw3 ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir uv==0.5.14 && uv venv --python 3.9 /opt/venvx
+
+WORKDIR /opt
+# Pinned to this sha, not to "latest" (see NOTICE). Like BASE, it has a default so that this one file can build the same image.
+ARG LIBEROX_SHA=f528726421c7211d8eb05fe48e9e5e2535ccc813
+RUN git clone https://github.com/meituan/LIBERO-X.git && cd LIBERO-X && git checkout ${LIBEROX_SHA}
+# requirements.txt pulls torch==1.11.0 from PyPI (a CUDA 10.2 build, about 800 MB), so the CPU wheel index is given first. imageio and tqdm are imported by the template.
+RUN cd LIBERO-X && uv pip install --python /opt/venvx/bin/python --extra-index-url https://download.pytorch.org/whl/cpu \
+        -r requirements.txt imageio imageio-ffmpeg tqdm websockets
+# libero is a namespace package (libero/ has no __init__.py) and `find_packages` of `pip install -e .` does not pick it up. It is provided through PYTHONPATH (the template runs with /opt/LIBERO-X as its working directory).
+RUN cd LIBERO-X && uv pip install --python /opt/venvx/bin/python ./packages/openpi-client
+ENV PYTHONPATH=/opt/LIBERO-X
+RUN mkdir -p /root/.libero && printf "benchmark_root: /opt/LIBERO-X/libero/libero\nbddl_files: /opt/LIBERO-X/libero/libero/bddl_files\ninit_states: /opt/LIBERO-X/libero/libero/init_files\ndatasets: /opt/LIBERO-X/libero/datasets\nassets: /opt/LIBERO-X/libero/libero/assets\n" > /root/.libero/config.yaml
+WORKDIR /opt/LIBERO-X
+# Import-only check (the range that passes without a GPU). If it fails here, rebuild.
+RUN python -c "import torch, numpy, mujoco, robosuite, bddl, tyro, natsort, imageio; from libero.libero.envs import OffScreenRenderEnv; from openpi_client import websocket_client_policy; print('liberox env imports ok', torch.__version__, numpy.__version__, mujoco.__version__, robosuite.__version__)"

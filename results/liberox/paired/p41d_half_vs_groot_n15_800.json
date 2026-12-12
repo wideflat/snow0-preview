@@ -1,0 +1,63 @@
+{
+  "a": "p41d_half",
+  "b": "groot_n15",
+  "view": "800",
+  "per_level": {
+    "LEVEL1": {
+      "n": 300,
+      "only_a": 43,
+      "only_b": 24,
+      "both": 144,
+      "neither": 89,
+      "difference_points": 6.333333333333334,
+      "standard_error_points": 2.703838149878935,
+      "sign_test_p": 0.027119992403126347
+    },
+    "LEVEL2": {
+      "n": 300,
+      "only_a": 34,
+      "only_b": 29,
+      "both": 122,
+      "neither": 115,
+      "difference_points": 1.6666666666666667,
+      "standard_error_points": 2.644000896509065,
+      "sign_test_p": 0.6146550157654618
+    },
+    "LEVEL3": {
+      "n": 300,
+      "only_a": 25,
+      "only_b": 44,
+      "both": 71,
+      "neither": 160,
+      "difference_points": -6.333333333333334,
+      "standard_error_points": 2.7446243755681694,
+      "sign_test_p": 0.029493493531317288
+    },
+    "LEVEL4": {
+      "n": 413,
+      "only_a": 54,
+      "only_b": 53,
+      "both": 62,
+      "neither": 244,
+      "difference_points": 0.24213075060532688,
+      "standard_error_points": 2.5045916207773877,
+      "sign_test_p": 1.0
+    },
+    "LEVEL5": {
+      "n": 413,
+      "only_a": 25,
+      "only_b": 60,
+      "both": 32,
+      "neither": 296,
+      "difference_points": -8.47457627118644,
+      "standard_error_points": 2.1930403548471675,
+      "sign_test_p": 0.00018679938527835335
+    }
+  },
+  "mean_difference_points": -1.3131557707828894,
+  "mean_standard_error_points": 1.147464154199179,
+  "reading": "not_separable",
+  "paired_episodes": 1726,
+  "futility_floor_points": 2.5,
+  "futility_stop": true
+}

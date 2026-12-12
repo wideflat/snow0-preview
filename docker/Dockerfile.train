@@ -1,0 +1,127 @@
+# Execution environment for stage 0.
+# **This image exists for one reason: to freeze mujoco at 3.3.7.**
+# MuJoCo 3.4.0 to 3.8.x changed the collision distance, which makes LIBERO's saved initial states
+# unsettled. **No exception is raised; only the success rate drops** (80% -> 28% on one task).
+# requirements.txt cannot prevent this, because dependency resolution lands on "the latest" every time.
+
+# L4 = compute capability 8.9. Python 3.12 is required, hence 24.04
+#   (lerobot's pyproject.toml has requires-python = ">=3.12"; the default python3 on 22.04 is 3.10)
+FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    MUJOCO_GL=egl \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
+    PATH=/opt/venv/bin:$PATH
+
+# Without "graphics", NVIDIA's EGL ICD is not mounted and MUJOCO_GL=egl does not work (see the ENV above).
+#   ffmpeg: needed by torchcodec / libglib2.0-0: needed by hf-libero's opencv-python
+#     (lerobot itself uses opencv-python-headless, but hf-libero pulls in plain opencv-python.
+#       On noble the actual package was renamed libglib2.0-0t64. It has
+#       `Provides: libglib2.0-0` with a single provider, so this name still resolves.)
+#   build-essential + python3-dev: the -runtime base image has no compiler
+#   cmake + libegl-dev: egl_probe / hf-egl-probe, pulled in by hf-libero, are C extensions built
+#     with CMake and require the EGL headers. **Found in an actual build on 2026-09-05** (until then
+#     this was left open with "whether pip resolves it is unknown until it is run").
+#     Without them the whole lerobot install fails with RuntimeError: CMake must be installed.
+#     libegl-dev provides the **headers**, not an ICD. No fallback to software rendering is
+#       built, so this does not conflict with the decision not to install libegl-mesa0 (the EGL decision).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3.12 python3.12-dev python3.12-venv \
+        build-essential cmake git curl ca-certificates \
+        ffmpeg libglib2.0-0 libgl1 libegl1 libegl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Ubuntu 24.04 follows PEP 668. Without a venv, pip refuses to install
+RUN python3.12 -m venv /opt/venv && pip install --no-cache-dir -U pip
+
+WORKDIR /opt
+# Pin to "this sha", not "latest".
+#   The default value is kept here so that this single file can bake the same image.
+#   cloudbuild.yaml passes the same value via --build-arg.
+ARG LEROBOT_SHA=3f2c29ef7e44b1ddccbcda3b6a63939e53639e9e
+# Pin the transitive dependencies to the same versions as the baseline run. The constraints file was made from that run's
+#   pip freeze with a tool that is not part of this release (all lines except the editable lerobot line). After baking, every freeze line is checked against it.
+COPY docker/constraints.txt /tmp/constraints.txt
+RUN git clone https://github.com/huggingface/lerobot.git && \
+    cd lerobot && git checkout ${LEROBOT_SHA} && \
+    pip install --no-cache-dir -c /tmp/constraints.txt -e ".[libero,smolvla]"
+# Why smolvla is installed: lerobot-train requires accelerate even on a single GPU.
+#   At the top of train() in src/lerobot/scripts/lerobot_train.py,
+#   `require_package("accelerate", extra="training")` is called **unconditionally**, and the following
+#   make_accelerator(cfg) actually imports it. [libero] pulls in only
+#   dataset + transformers-dep + hf-libero + scipy-dep and not accelerate,
+#   so this alone would make the training step fail. [smolvla] pulls in lerobot[accelerate-dep], and also installs
+#   num2words / transformers, which SmolVLA itself needs.
+#   WARNING: the original plan cited src/lerobot/configs/accelerator.py as the reason, but **that is not the place.**
+#     The docstring of that file says explicitly "parsing a config never imports accelerate", and
+#     accelerate is imported only under TYPE_CHECKING (confirmed at this sha).
+
+# The core of this image. Override the pin on the side that allows the upper bound.
+#   The line that actually says <3.9.0 is not lerobot itself but
+#   **hf-libero's "mujoco>=3.0.0,<3.9.0"**, pulled in by lerobot[libero] (requires_dist of hf-libero 0.1.4).
+#   That range allows the whole broken 3.4.0 to 3.8.x span, so a plain install lands on 3.8.x.
+#   3.3.7 is **inside** that range, so it can be swapped in without breaking dependency resolution.
+#   --force-reinstall is not used, because it re-resolves the whole set and numpy exceeds its upper bound
+RUN pip install --no-cache-dir -c /tmp/constraints.txt "mujoco==3.3.7"
+
+# timm: the Florence-2 vision tower (DaViT) is built by `timm.create_model` (snow0/policies/florence_backbone.py).
+#   lerobot[libero,smolvla] does not pull it in, so without this line the policy cannot be built and training stops on `import timm`.
+#   (Our own run used this image plus exactly this one extra layer.)
+RUN pip install --no-cache-dir -c /tmp/constraints.txt "timm==1.0.29" && python3 -c "import timm; assert timm.__version__ == '1.0.29', timm.__version__"
+
+# LIBERO calls input() at import time. Without a config, a non-interactive docker run fails with EOFError.
+#   The assets are also not bundled in the wheel and are downloaded on first import.
+#   Fix the location with an environment variable. hf-libero looks at
+#     os.environ.get("LIBERO_CONFIG_PATH", os.path.expanduser("~/.libero")), so
+#     setting this makes the result independent of "which user runs it"
+ENV LIBERO_CONFIG_PATH=/opt/libero
+
+# The config keys and structure were copied from LeRobot's docker/Dockerfile.benchmark.libero (as of LEROBOT_SHA above).
+#   The home directory is not copied: upstream extends huggingface/lerobot-gpu and
+#     **runs as user_lerobot**, so it writes /home/user_lerobot/.libero.
+#     **This image runs as root.** Copying it as is would put the config where nobody looks,
+#     and input() would fire after all. The output location is aligned with LIBERO_CONFIG_PATH above.
+#
+#   Only the asset location differs from upstream (inside site-packages, not under the config directory).
+#     get_assets_path() in libero/libero/__init__.py has only two branches:
+#       1) return <libero/libero>/assets if it exists
+#       2) otherwise snapshot_download to ~/.cache/libero/assets
+#     and **does not read the assets key of config.yaml**.
+#     If the assets are placed at the upstream location (next to the config), they are downloaded again at run time
+#     even though they were fetched earlier -- **a pre-fetch that looks effective but prevents nothing**.
+#     Placing them at location 1) makes 2) unreachable. The assets key itself is kept as in the upstream structure
+#     and points to the same files.
+#   Pin the revision. The assets are scene meshes, and if they are swapped the success rate silently moves
+#     -- the same kind of accident as the mujoco version.
+RUN LIBERO_DIR=$(python3 -c \
+      "import importlib.util, os; s = importlib.util.find_spec('libero'); \
+       print(os.path.join(os.path.dirname(s.origin), 'libero'))") && \
+    mkdir -p "${LIBERO_CONFIG_PATH}" && \
+    python3 -c "\
+from huggingface_hub import snapshot_download; \
+snapshot_download(repo_id='lerobot/libero-assets', repo_type='dataset', \
+                  revision='0b3ea86be5fe169d0fd036ae63d1070ec09e90f6', \
+                  local_dir='${LIBERO_DIR}/assets')" && \
+    printf 'assets: %s\nbddl_files: %s\ndatasets: %s\ninit_states: %s\n' \
+      "${LIBERO_DIR}/assets" \
+      "${LIBERO_DIR}/bddl_files" \
+      "${LIBERO_DIR}/../datasets" \
+      "${LIBERO_DIR}/init_files" \
+      > "${LIBERO_CONFIG_PATH}/config.yaml"
+
+COPY tools /opt/snow0/tools
+ENV PYTHONPATH=/opt/snow0
+# Do not leave /opt as the working directory. python's -m / -c put the cwd at the front of sys.path,
+#   so with cwd = /opt the cloned /opt/lerobot could hijack `import lerobot` as a namespace package.
+#   Move the default cwd here so that it cannot be reached.
+WORKDIR /opt/snow0
+
+# A version mismatch stops the build here.
+#   tools/check_env.py reads mujoco.__version__, not the package records (importlib.metadata)
+RUN python3 -m tools.check_env
+# Check at build time that LIBERO can be imported non-interactively.
+#   `import libero` is meaningless -- libero/__init__.py is 1 byte, and
+#   the one that calls input() is libero/libero/__init__.py. Read the same thing that LeRobot itself reads in
+#   src/lerobot/envs/libero.py
+RUN python3 -c "from libero.libero import benchmark, get_libero_path; print('libero ok')"

@@ -1,0 +1,21 @@
+{
+  "what": "The same load test as quickstart_check_40k.json on the step-80,000 checkpoint of the same run (not released; the released weights are step 40,000). Random images, zero state, one sentence. Besides shape and finiteness it checks: (1) the same input gives the same action (sampler noise fixed with policy.reseed()); (2) the front/wrist keys give exactly the action of the declared image/image2 keys (the saved rename works); (3) different images give a different action (the images are used). It does not look at whether the action is good.",
+  "weights": {
+    "model_safetensors_sha256": "4a0885eee06043cac58cc406de3bd69b8bac507adc44f85bf7d914d2e4491f47",
+    "bytes": 3700156652
+  },
+  "tool": "tools/quickstart_check.py",
+  "environment": "Mac (arm64), Python 3.12, lerobot 0.6.2, torch 2.11.0, device=cpu, compile_mode=none. The weights were downloaded from our storage and the sha256 of model.safetensors was checked against the sha256 recorded when the checkpoint was uploaded.",
+  "command": "PYTHONPATH=. python3 -m tools.quickstart_check <pretrained_model>",
+  "result": {
+    "action_shape": [1, 7],
+    "finite": true,
+    "same_input_max_abs_diff": 0.0,
+    "front_wrist_keys_max_abs_diff": 0.0,
+    "other_images_max_abs_diff": 0.5137290358543396,
+    "min": -0.30753999948501587,
+    "max": 0.00415310263633728
+  },
+  "limits": "Random input. Loading from the Hugging Face repository can only be checked after the upload.",
+  "how_it_was_made_to_fail": "The first version of the check did not fix the sampler noise, so the same input gave actions that differed by up to 1.19 (the noise comes from a generator inside the policy), and the difference of 0.80 for different images was buried in it. Adding the assertion same_input_max_abs_diff < 1e-5 made the check fail until the noise was fixed; policy.reseed() brought it to 0.0. We then first expected the front/wrist keys to be wrong keys and asserted a difference, but the saved preprocessor renames front to image and wrist to image2, so the difference was 0.0 (our misreading); the assertion was changed to require the same action."
+}

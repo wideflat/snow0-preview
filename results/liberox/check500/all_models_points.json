@@ -1,0 +1,244 @@
+{
+ "thresholds": {
+  "T1": 15.0,
+  "T2": 23.6
+ },
+ "arms": {
+  "A": {
+   "points": [
+    {
+     "step": 5000,
+     "hours": 0.3977,
+     "m": 11.0,
+     "se": 1.7932855366262828
+    },
+    {
+     "step": 10000,
+     "hours": 0.748,
+     "m": 20.8,
+     "se": 2.9131339149358046
+    },
+    {
+     "step": 20000,
+     "hours": 1.4472,
+     "m": 25.4,
+     "se": 2.7671706778026364
+    },
+    {
+     "step": 30000,
+     "hours": 2.1444,
+     "m": 28.6,
+     "se": 3.00459210145822
+    },
+    {
+     "step": 40000,
+     "hours": 2.8391,
+     "m": 31.0,
+     "se": 3.1918120870585365
+    },
+    {
+     "step": 60000,
+     "hours": 4.2308,
+     "m": 35.4,
+     "se": 3.2159607628386753
+    },
+    {
+     "step": 80000,
+     "hours": 5.6269,
+     "m": 36.8,
+     "se": 3.2952931457003594
+    }
+   ],
+   "reach": {
+    "T1": {
+     "reached": true,
+     "lower_hours_exclusive": 0.3977,
+     "lower_step": 5000,
+     "previous_near_boundary": false,
+     "upper_step": 10000,
+     "upper_hours_inclusive": 0.748,
+     "upper_m": 20.8,
+     "upper_se": 2.9131339149358046,
+     "near_boundary": false
+    },
+    "T2": {
+     "reached": true,
+     "lower_hours_exclusive": 0.748,
+     "lower_step": 10000,
+     "previous_near_boundary": true,
+     "upper_step": 20000,
+     "upper_hours_inclusive": 1.4472,
+     "upper_m": 25.4,
+     "upper_se": 2.7671706778026364,
+     "near_boundary": true
+    }
+   }
+  },
+  "S": {
+   "points": [
+    {
+     "step": 10000,
+     "hours": 1.6254,
+     "m": 4.6,
+     "se": 1.0694267012693086
+    },
+    {
+     "step": 40000,
+     "hours": 6.4751,
+     "m": 7.0,
+     "se": 1.284796850807864
+    },
+    {
+     "step": 60000,
+     "hours": 9.7023,
+     "m": 8.0,
+     "se": 1.4271739196136528
+    },
+    {
+     "step": 80000,
+     "hours": 12.9334,
+     "m": 8.4,
+     "se": 1.3735433430339006
+    },
+    {
+     "step": 100000,
+     "hours": 16.1661,
+     "m": 8.2,
+     "se": 1.442817852678941
+    }
+   ],
+   "reach": {
+    "T1": {
+     "reached": false,
+     "last_step": 100000,
+     "last_hours": 16.1661,
+     "last_m": 8.2,
+     "last_se": 1.442817852678941
+    },
+    "T2": {
+     "reached": false,
+     "last_step": 100000,
+     "last_hours": 16.1661,
+     "last_m": 8.2,
+     "last_se": 1.442817852678941
+    }
+   }
+  },
+  "pi05": {
+   "points": [
+    {
+     "step": 1000,
+     "hours": 1.0495,
+     "m": 4.2,
+     "se": 0.9659509431072552
+    },
+    {
+     "step": 2000,
+     "hours": 2.0959,
+     "m": 9.8,
+     "se": 1.4713283985011054
+    },
+    {
+     "step": 4000,
+     "hours": 4.1859,
+     "m": 25.8,
+     "se": 3.04048271618049
+    },
+    {
+     "step": 15000,
+     "hours": 15.6731,
+     "m": 38.8,
+     "se": 3.4445395349320274
+    }
+   ],
+   "reach": {
+    "T1": {
+     "reached": true,
+     "lower_hours_exclusive": 2.0959,
+     "lower_step": 2000,
+     "previous_near_boundary": false,
+     "upper_step": 4000,
+     "upper_hours_inclusive": 4.1859,
+     "upper_m": 25.8,
+     "upper_se": 3.04048271618049,
+     "near_boundary": false
+    },
+    "T2": {
+     "reached": true,
+     "lower_hours_exclusive": 2.0959,
+     "lower_step": 2000,
+     "previous_near_boundary": false,
+     "upper_step": 4000,
+     "upper_hours_inclusive": 4.1859,
+     "upper_m": 25.8,
+     "upper_se": 3.04048271618049,
+     "near_boundary": true
+    }
+   }
+  },
+  "groot": {
+   "points": [
+    {
+     "step": 2000,
+     "hours": 1.9556,
+     "m": 13.2,
+     "se": 2.207881162794987
+    },
+    {
+     "step": 4000,
+     "hours": 3.8825,
+     "m": 22.2,
+     "se": 2.6496908646112916
+    },
+    {
+     "step": 6000,
+     "hours": 5.8069,
+     "m": 27.4,
+     "se": 2.753336462912684
+    },
+    {
+     "step": 10000,
+     "hours": 9.6581,
+     "m": 27.6,
+     "se": 3.1585466964349425
+    },
+    {
+     "step": 14000,
+     "hours": 13.5056,
+     "m": 30.0,
+     "se": 3.1115322034427386
+    },
+    {
+     "step": 20000,
+     "hours": 19.2783,
+     "m": 37.6,
+     "se": 3.3842639717352854
+    }
+   ],
+   "reach": {
+    "T1": {
+     "reached": true,
+     "lower_hours_exclusive": 1.9556,
+     "lower_step": 2000,
+     "previous_near_boundary": true,
+     "upper_step": 4000,
+     "upper_hours_inclusive": 3.8825,
+     "upper_m": 22.2,
+     "upper_se": 2.6496908646112916,
+     "near_boundary": false
+    },
+    "T2": {
+     "reached": true,
+     "lower_hours_exclusive": 3.8825,
+     "lower_step": 4000,
+     "previous_near_boundary": true,
+     "upper_step": 6000,
+     "upper_hours_inclusive": 5.8069,
+     "upper_m": 27.4,
+     "upper_se": 2.753336462912684,
+     "near_boundary": false
+    }
+   }
+  }
+ }
+}

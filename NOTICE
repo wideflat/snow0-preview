@@ -1,0 +1,92 @@
+snow0-preview
+Copyright 2026 Kohei Kudo
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or is derived from the following third-party works. Their notices are reproduced
+as the licences require. The licences of the trained model weights (Snow0-Preview-base and
+Snow0-Preview-LIBEROplus and Snow0-Preview-LIBEROX: CC BY-NC 4.0) are separate from the licence of this code; see docs/LICENSES.md.
+
+----------------------------------------------------------------------------------------------------
+FLOWER VLA (MIT License)
+  Source: https://github.com/intuitive-robots/flower_vla_calvin and https://github.com/intuitive-robots/flower_vla_pret
+  Paper:  Reuss et al., "FLOWER: Democratizing Generalist Robot Policies with Efficient
+          Vision-Language-Flow Models", CoRL 2025 (arXiv:2509.04996).
+  Used in: snow0/policies/flower_network.py, flower_dit.py, flower_flow.py (and code that follows them).
+  These files re-implement the architecture, the transformer blocks and the rectified-flow loss/sampler of the
+  published FLOWER code (the LIBERO configuration). The author of this repository wrote the code again; where it
+  follows the original closely, the original notice applies:
+
+  Copyright (c) 2025 Moritz Reuss
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+  (This is the standard MIT licence text with the copyright line of the upstream LICENSE file; the upstream file is
+   the authoritative version.)
+
+----------------------------------------------------------------------------------------------------
+Florence-2 (MIT License)
+  Source: https://huggingface.co/microsoft/Florence-2-large (model weights and the `modeling_florence2.py` code in
+          that repository; paper: Xiao et al., arXiv:2311.06242).
+  Used in: snow0/policies/florence_backbone.py, florence_bridge.py, florence_weights.py and related files
+  re-implement the encoder side of Florence-2 so that it loads the published weights and reproduces their output.
+  The upstream notice is:
+
+  Copyright (c) Microsoft Corporation.
+
+  The MIT licence text above applies (permission notice and disclaimer as quoted for FLOWER). The upstream LICENSE
+  file at https://huggingface.co/microsoft/Florence-2-large/blob/main/LICENSE is the authoritative version.
+  The MIT licence of the Florence-2 weights is not the whole story for the trained model weights; see docs/LICENSES.md.
+
+----------------------------------------------------------------------------------------------------
+Data used to train the Snow0-Preview models (CC BY 4.0 attribution notices)
+
+The trained weights of Snow0-Preview-base, and of Snow0-Preview-LIBEROplus and Snow0-Preview-LIBEROX, which start from them, were adapted from
+(that is, trained on) the datasets below (items 1 and 2: pretraining of the base; item 3: fine-tuning of Snow0-Preview-LIBEROX; the LIBERO-plus training data of Snow0-Preview-LIBEROplus is cited in docs/LICENSES.md). The datasets themselves are not part of this repository and are not redistributed.
+Each is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). Where a "change" is listed, it is a change we made to the material.
+
+1. BridgeData V2
+   Title:    BridgeData V2: A Dataset for Robot Learning at Scale
+   Creators: Homer Walke et al. (2023), RAIL, UC Berkeley; arXiv:2308.12952
+   Source:   gs://gresearch/robotics/bridge_data_v2/0.0.1/ (RLDS version); project page https://rail-berkeley.github.io/bridgedata/
+   Licence:  CC BY 4.0 (the project page states: "All data is provided under the Creative Commons Attribution 4.0 International License").
+   Changes:  we used 640 of the 1,024 training shards (evenly spaced) and only the episodes that have a language instruction
+             (24,147 episodes, 863,694 frames); converted them to LeRobot format; rescaled the end-effector translation and rotation actions per dimension
+             (to the action standard deviation of the LIBERO-X training set) and clipped them to [-1, 1]; mapped the gripper to -1 (open) / +1 (closed).
+             BridgeData V2 has no wrist camera, so that camera slot is empty.
+
+2. DROID 1.0.0
+   Title:    DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset
+   Creators: Alexander Khazatsky et al. (2024); arXiv:2403.12945
+   Source:   gs://gresearch/robotics/droid/1.0.0/ (RLDS version); project page https://droid-dataset.github.io/
+   Licence:  CC BY 4.0 (licence text "CC-BY-4.0" in the same bucket directory, sha256 7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661;
+             the DROID paper also states that the full dataset is released under CC-BY 4.0). We used version 1.0.0 because version 1.0.1 has no licence text
+             in its directory.
+   Changes:  we used every 8th shard and only the successful episodes that have a language instruction (6,275 episodes, 1,707,509 frames);
+             converted them to LeRobot format, with a selection and reordering of fields and a re-encoding of the videos; rescaled the end-effector translation
+             and rotation actions per dimension (to the action standard deviation of the LIBERO-X training set) and clipped them to [-1, 1];
+             mapped the gripper to -1 (open) / +1 (closed).
+
+3. LIBERO-X (used to fine-tune Snow0-Preview-LIBEROX; the Snow0-Preview-base weights themselves were not trained on it)
+   Title:    LIBERO-X: Robustness Litmus for Vision-Language-Action Models
+   Creators: Guodong Wang, Chenkai Zhang, Qingjie Liu, Jinjin Zhang, Jiancheng Cai, Junjie Liu, Xinmin Liu (2026), Meituan and Beihang University; arXiv:2602.06556
+   Source:   https://huggingface.co/datasets/meituan/LIBERO-X (revision 73053111f932d4dbaee995e3f06c2f42b3ad4adc)
+   Licence:  CC BY 4.0 (dataset card). The code at https://github.com/meituan/LIBERO-X is MIT-licensed; the paper's text is CC BY-NC-SA 4.0 (not used here).
+   Changes:  we used all 2,520 episodes (889,277 frames); converted them from LeRobot v2.1 to v3.0; clipped the action values to [-1, 1]
+             (0.99% of frames had a translation component outside that range); the model resizes the 256 x 256 images to 224 x 224.
+             The licence of the 3D assets that appear in its rendered frames is not documented upstream (see docs/LICENSES.md).
+
+The licensors do not endorse this work. The licence terms of the weights are in docs/LICENSES.md.

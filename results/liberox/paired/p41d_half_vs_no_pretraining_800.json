@@ -1,0 +1,63 @@
+{
+  "a": "p41d_half",
+  "b": "no_pretraining",
+  "view": "800",
+  "per_level": {
+    "LEVEL1": {
+      "n": 300,
+      "only_a": 26,
+      "only_b": 28,
+      "both": 161,
+      "neither": 85,
+      "difference_points": -0.6666666666666667,
+      "standard_error_points": 2.449187317972743,
+      "sign_test_p": 0.8919231511047494
+    },
+    "LEVEL2": {
+      "n": 300,
+      "only_a": 25,
+      "only_b": 32,
+      "both": 131,
+      "neither": 112,
+      "difference_points": -2.3333333333333335,
+      "standard_error_points": 2.513003220289458,
+      "sign_test_p": 0.42704285650325524
+    },
+    "LEVEL3": {
+      "n": 300,
+      "only_a": 30,
+      "only_b": 30,
+      "both": 66,
+      "neither": 174,
+      "difference_points": 0.0,
+      "standard_error_points": 2.581988897471611,
+      "sign_test_p": 1.0
+    },
+    "LEVEL4": {
+      "n": 413,
+      "only_a": 51,
+      "only_b": 35,
+      "both": 65,
+      "neither": 262,
+      "difference_points": 3.87409200968523,
+      "standard_error_points": 2.2373214843804794,
+      "sign_test_p": 0.10522535125694397
+    },
+    "LEVEL5": {
+      "n": 413,
+      "only_a": 28,
+      "only_b": 38,
+      "both": 29,
+      "neither": 318,
+      "difference_points": -2.4213075060532687,
+      "standard_error_points": 1.9634679405085924,
+      "sign_test_p": 0.267811664846587
+    }
+  },
+  "mean_difference_points": -0.30944309927360775,
+  "mean_standard_error_points": 1.055294918934909,
+  "reading": "not_separable",
+  "paired_episodes": 1726,
+  "futility_floor_points": 2.5,
+  "futility_stop": true
+}

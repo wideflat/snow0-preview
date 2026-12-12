@@ -1,0 +1,49 @@
+{
+  "spec": "00027",
+  "levels": {
+    "LEVEL1": {
+      "episodes": 100,
+      "successes": 48,
+      "success_rate": 48.0,
+      "tasks": 50,
+      "standard_error": 6.05417717154774
+    },
+    "LEVEL2": {
+      "episodes": 100,
+      "successes": 40,
+      "success_rate": 40.0,
+      "tasks": 50,
+      "standard_error": 5.532833351724881
+    },
+    "LEVEL3": {
+      "episodes": 100,
+      "successes": 28,
+      "success_rate": 28.0,
+      "tasks": 50,
+      "standard_error": 5.18238775634773
+    },
+    "LEVEL4": {
+      "episodes": 100,
+      "successes": 30,
+      "success_rate": 30.0,
+      "tasks": 50,
+      "standard_error": 5.7142857142857135
+    },
+    "LEVEL5": {
+      "episodes": 100,
+      "successes": 42,
+      "success_rate": 42.0,
+      "tasks": 10,
+      "standard_error": 12.631530214330946
+    }
+  },
+  "mean_success_rate": 37.6,
+  "mean_standard_error_approx": 3.3842639717352854,
+  "scene_init_failures": 0,
+  "total_episodes": 500,
+  "reading": {
+    "band": "pi05_class",
+    "near_boundary": true
+  },
+  "manifest": "/root/outputs/00027/ev/manifest.json"
+}

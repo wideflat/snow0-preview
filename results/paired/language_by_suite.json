@@ -1,0 +1,201 @@
+{
+ "n_language_tasks": 100,
+ "by_suite_n": {
+  "libero_goal": 27,
+  "libero_10": 25,
+  "libero_spatial": 25,
+  "libero_object": 23
+ },
+ "steps": {
+  "010000": {
+   "libero_goal": {
+    "n": 27,
+    "this_model_solved": 9,
+    "no_pretraining_solved": 3,
+    "only_this_model": 6,
+    "only_no_pretraining": 0,
+    "difference_points": 22.22222222222222,
+    "paired_se_points": 8.000914442478841
+   },
+   "libero_10": {
+    "n": 25,
+    "this_model_solved": 12,
+    "no_pretraining_solved": 7,
+    "only_this_model": 6,
+    "only_no_pretraining": 1,
+    "difference_points": 20.0,
+    "paired_se_points": 9.797958971132712
+   },
+   "libero_spatial": {
+    "n": 25,
+    "this_model_solved": 9,
+    "no_pretraining_solved": 9,
+    "only_this_model": 5,
+    "only_no_pretraining": 5,
+    "difference_points": 0.0,
+    "paired_se_points": 12.64911064067352
+   },
+   "libero_object": {
+    "n": 23,
+    "this_model_solved": 17,
+    "no_pretraining_solved": 17,
+    "only_this_model": 2,
+    "only_no_pretraining": 2,
+    "difference_points": 0.0,
+    "paired_se_points": 8.695652173913043
+   }
+  },
+  "020000": {
+   "libero_goal": {
+    "n": 27,
+    "this_model_solved": 11,
+    "no_pretraining_solved": 8,
+    "only_this_model": 5,
+    "only_no_pretraining": 2,
+    "difference_points": 11.11111111111111,
+    "paired_se_points": 9.562921842487448
+   },
+   "libero_10": {
+    "n": 25,
+    "this_model_solved": 17,
+    "no_pretraining_solved": 17,
+    "only_this_model": 2,
+    "only_no_pretraining": 2,
+    "difference_points": 0.0,
+    "paired_se_points": 8.0
+   },
+   "libero_spatial": {
+    "n": 25,
+    "this_model_solved": 12,
+    "no_pretraining_solved": 15,
+    "only_this_model": 3,
+    "only_no_pretraining": 6,
+    "difference_points": -12.0,
+    "paired_se_points": 11.757550765359255
+   },
+   "libero_object": {
+    "n": 23,
+    "this_model_solved": 18,
+    "no_pretraining_solved": 18,
+    "only_this_model": 3,
+    "only_no_pretraining": 3,
+    "difference_points": 0.0,
+    "paired_se_points": 10.649955403405121
+   }
+  },
+  "040000": {
+   "libero_goal": {
+    "n": 27,
+    "this_model_solved": 15,
+    "no_pretraining_solved": 8,
+    "only_this_model": 8,
+    "only_no_pretraining": 1,
+    "difference_points": 25.925925925925924,
+    "paired_se_points": 9.927850273098617
+   },
+   "libero_10": {
+    "n": 25,
+    "this_model_solved": 20,
+    "no_pretraining_solved": 16,
+    "only_this_model": 6,
+    "only_no_pretraining": 2,
+    "difference_points": 16.0,
+    "paired_se_points": 10.851727973000429
+   },
+   "libero_spatial": {
+    "n": 25,
+    "this_model_solved": 19,
+    "no_pretraining_solved": 15,
+    "only_this_model": 5,
+    "only_no_pretraining": 1,
+    "difference_points": 16.0,
+    "paired_se_points": 9.260669522232181
+   },
+   "libero_object": {
+    "n": 23,
+    "this_model_solved": 20,
+    "no_pretraining_solved": 20,
+    "only_this_model": 1,
+    "only_no_pretraining": 1,
+    "difference_points": 0.0,
+    "paired_se_points": 6.148754619013457
+   }
+  },
+  "060000": {
+   "libero_goal": {
+    "n": 27,
+    "this_model_solved": 16,
+    "no_pretraining_solved": 9,
+    "only_this_model": 8,
+    "only_no_pretraining": 1,
+    "difference_points": 25.925925925925924,
+    "paired_se_points": 9.927850273098617
+   },
+   "libero_10": {
+    "n": 25,
+    "this_model_solved": 21,
+    "no_pretraining_solved": 15,
+    "only_this_model": 7,
+    "only_no_pretraining": 1,
+    "difference_points": 24.0,
+    "paired_se_points": 10.244998779892558
+   },
+   "libero_spatial": {
+    "n": 25,
+    "this_model_solved": 14,
+    "no_pretraining_solved": 14,
+    "only_this_model": 3,
+    "only_no_pretraining": 3,
+    "difference_points": 0.0,
+    "paired_se_points": 9.797958971132712
+   },
+   "libero_object": {
+    "n": 23,
+    "this_model_solved": 22,
+    "no_pretraining_solved": 20,
+    "only_this_model": 3,
+    "only_no_pretraining": 1,
+    "difference_points": 8.695652173913043,
+    "paired_se_points": 8.504515598640449
+   }
+  },
+  "080000": {
+   "libero_goal": {
+    "n": 27,
+    "this_model_solved": 14,
+    "no_pretraining_solved": 9,
+    "only_this_model": 8,
+    "only_no_pretraining": 3,
+    "difference_points": 18.51851851851852,
+    "paired_se_points": 11.755437742457366
+   },
+   "libero_10": {
+    "n": 25,
+    "this_model_solved": 18,
+    "no_pretraining_solved": 17,
+    "only_this_model": 2,
+    "only_no_pretraining": 1,
+    "difference_points": 4.0,
+    "paired_se_points": 6.881860213634101
+   },
+   "libero_spatial": {
+    "n": 25,
+    "this_model_solved": 16,
+    "no_pretraining_solved": 15,
+    "only_this_model": 4,
+    "only_no_pretraining": 3,
+    "difference_points": 4.0,
+    "paired_se_points": 10.552724766618335
+   },
+   "libero_object": {
+    "n": 23,
+    "this_model_solved": 17,
+    "no_pretraining_solved": 19,
+    "only_this_model": 1,
+    "only_no_pretraining": 3,
+    "difference_points": -8.695652173913043,
+    "paired_se_points": 8.504515598640449
+   }
+  }
+ }
+}
