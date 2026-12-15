@@ -15,6 +15,9 @@ The image size is decided by `_image_size()`: during training, `warmup_image_siz
 The human entry and exit (`human_head`) are discarded after pretraining, and **the saved artifact has the same key set as the standard M1** (the layers go to `human_head.safetensors`). It cannot be used together with the auxiliary loss on human video (`future_aux`).
 **Image shuffle:** if `config.human_image_shuffle` is set, only the images of the human batch are shifted by one (`_rolled_images`; control S; y, instruction text and mask are not moved).
 
+**Inference speed:** with `config.compile_model` each `predict_action_chunk` uses the compiled parts (one CUDA-graph step per call). With `config.inference_dtype="bfloat16"` the weights are bf16, inference runs under autocast,
+the returned actions are float32, and `forward` refuses. With both at their defaults the computation is unchanged.
+
 NOTE: Random numbers are drawn only from the CPU generator that the policy holds. The noise, time and shift of training follow LeRobot's seed (one number is drawn from the global RNG and used as the seed).
 """
 
@@ -91,7 +94,7 @@ class FlowerFlowPolicy(PreTrainedPolicy):
         if config.human_actions:
             self.model.enable_human_actions(config.human_action_dim)          # entry and exit for human actions (left out of the saved artifact)
         if config.compile_mode != "none":
-            self.model.enable_compile(config.compile_mode)
+            self.model.enable_compile(config.compile_mode, config.compile_model)
         self._shuffle_logged = False          # emit the before/after hash line only once
         self._human_iterator = None          # supply of human batches (created at the first training forward)
         self._ema: ModuleEma | None = None
@@ -101,6 +104,8 @@ class FlowerFlowPolicy(PreTrainedPolicy):
         self._action_queue: deque[Tensor] = deque([], maxlen=config.n_action_steps)
         self.reseed()
         self.reset()
+        if config.inference_dtype == "bfloat16":
+            self.model.to(torch.bfloat16)          # loading saved weights afterwards copies into these bf16 parameters
 
     # --- what LeRobot requires --------------------------------------------------------------------------------
     def get_optim_params(self) -> list:
@@ -120,6 +125,8 @@ class FlowerFlowPolicy(PreTrainedPolicy):
         self._action_queue.clear()
 
     def forward(self, batch: dict[str, Tensor]) -> tuple[Tensor, dict | None]:
+        if self.config.inference_dtype != "float32":
+            raise ValueError(f"inference_dtype={self.config.inference_dtype!r} is inference only; train with inference_dtype='float32' and --accelerator.mixed_precision.")
         if self.training:
             self._micro_batches += 1
         observation = self._observation(batch)
@@ -219,6 +226,15 @@ class FlowerFlowPolicy(PreTrainedPolicy):
 
     @torch.no_grad()
     def predict_action_chunk(self, batch: dict[str, Tensor], **kwargs) -> Tensor:
+        if self.config.compile_model:
+            torch.compiler.cudagraph_mark_step_begin()
+        if self.config.inference_dtype == "float32":
+            return self._sample(batch)
+        with torch.autocast(self.model.flow_embed.device.type, dtype=torch.bfloat16):
+            chunk = self._sample(batch)
+        return chunk.to(torch.float32)
+
+    def _sample(self, batch: dict[str, Tensor]) -> Tensor:
         return self.model.sample_actions(**self._observation(batch), steps=self.config.num_inference_steps, generator=self._generator)
 
     @torch.no_grad()

@@ -11,11 +11,14 @@ NOTE: **The ban on default arguments does not apply here.** `PreTrainedConfig` i
 **Learning-rate curve:** FLOWER's TriStage (warmup 5% -> constant 10% -> cosine down to 0.5x for 85%). **FLOWER stops a schedule of 50,000 total steps at 40,000 steps**
 (`limit_train_batches: 1000 x 40 epochs`), so here the curve is drawn with `num_training_steps x 1.25` as the total steps (this copies the shape of ending partway through the decay).
 The same factor is applied to the per-group peaks (VLM 2e-5, action side 1e-4).
+
+**Inference speed:** `compile_model` compiles the three costly parts for inference and `inference_dtype` chooses its precision. Both are off / float32 by default, and neither changes training.
+LeRobot's own `dtype` field (present at only one of the two pinned commits) is not used and is refused when set.
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 
 from lerobot.configs.policies import PreTrainedConfig
 from lerobot.configs.types import FeatureType, NormalizationMode
@@ -140,7 +143,13 @@ class FlowerFlowConfig(PreTrainedConfig):
     optimizer_weight_decay: float = 0.05
     optimizer_grad_clip_norm: float = 10.0
     compile_mode: str = "none"
-    """With `reduce-overhead`, compile the DiT, the language encoder and the vision tower with guards (CUDA graphs). Needs `pad_language_to="max_length"` (a changing instruction length would recompile)."""
+    """With `reduce-overhead`, compile the DiT, the language encoder and the vision tower with guards (CUDA graphs). Needs `pad_language_to="max_length"` (a changing instruction length would recompile). This setting alone affects training only; see `compile_model`."""
+    compile_model: bool = False
+    """If True, `predict_action_chunk` / `select_action` also use the compiled DiT, language encoder and vision tower (CUDA graphs), copying each output. Needs `compile_mode='reduce-overhead'` (the value saved with the released weights).
+    Training is not affected: it is compiled by `compile_mode` alone. The first inference compiles and takes tens of seconds; a new input shape (e.g. another batch size) compiles again."""
+    inference_dtype: str = "float32"
+    """`float32` or `bfloat16`. With `bfloat16` the weights are converted to bf16, inference runs under bf16 autocast and the actions are returned as float32. **Inference only** (`forward` refuses it); for training use `--accelerator.mixed_precision`.
+    Not named `dtype`: LeRobot's base config has a `dtype` field (a `torch.dtype`) at one of the two pinned commits and not at the other."""
     freeze_vision_tower: bool = False
     """If True, the vision tower (`model.backbone.vision_tower`) and the bridge (`model.backbone.bridge`) are not trained (`requires_grad=False`). The same range that the X_vis diagnostic restored to the original.
     NOTE: This setting goes into the checkpoint's `config.json`. **If it was True in pretraining, always pass `--policy.freeze_vision_tower=true/false` explicitly when fine-tuning** (because `--policy.path` inherits the saved config. false to train the vision tower too, true to fine-tune with it frozen. This was revised from 'always false')."""
@@ -212,6 +221,12 @@ class FlowerFlowConfig(PreTrainedConfig):
             raise ValueError(f"compile_mode must be 'none' or 'reduce-overhead', got {self.compile_mode!r}.")
         if self.compile_mode != "none" and self.pad_language_to != "max_length":
             raise ValueError("compile_mode needs pad_language_to='max_length' (a changing prompt length recompiles at every new length).")
+        if self.compile_model and self.compile_mode == "none":
+            raise ValueError("compile_model needs compile_mode='reduce-overhead'.")
+        if self.inference_dtype not in ("float32", "bfloat16"):
+            raise ValueError(f"inference_dtype must be 'float32' or 'bfloat16', got {self.inference_dtype!r}.")
+        if any(item.name == "dtype" for item in fields(self)) and self.dtype is not None:
+            raise ValueError(f"flower_flow does not use `dtype` (got {self.dtype}); use `inference_dtype` for inference, or `--accelerator.mixed_precision` for training.")
         if self.schedule_steps is not None and (type(self.schedule_steps) is not int or self.schedule_steps < 1):
             raise ValueError(f"schedule_steps must be a positive int or None, got {self.schedule_steps!r}.")
         if not 0.0 < self.ema_max_decay < 1.0:

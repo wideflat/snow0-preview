@@ -42,6 +42,45 @@ with torch.no_grad():
 
 The model takes two camera images and a language instruction (the robot state is not used), and returns a chunk of 10 actions, each a 7-dimensional end-effector delta plus gripper in [−1, 1]. Each model's card on Hugging Face has the details for that model.
 
+## Faster inference (optional)
+
+Available from `v0.2.0`. Two options, both off by default. Neither changes training or the released weights.
+
+- `compile_model=true`: inference runs the flow transformer, the language encoder and the vision tower through `torch.compile` with CUDA Graphs.
+- `inference_dtype=bfloat16`: inference runs in bf16. It is for inference only; for training use `--accelerator.mixed_precision`.
+
+With `lerobot-eval`, add to the command (with the released weights nothing else is needed; `scripts/eval.sh` takes no extra arguments, so add them to the call inside it):
+
+```
+--policy.compile_model=true --policy.inference_dtype=bfloat16
+```
+
+In Python, change the `cfg` of the Quick start. `compile_model` needs `compile_mode="reduce-overhead"`; with the Quick start's `"none"` it raises an error:
+
+```python
+cfg = dataclasses.replace(PreTrainedConfig.from_pretrained(repo), device="cuda",
+                          load_vlm_weights=False, camera_presence="declared",
+                          compile_mode="reduce-overhead", compile_model=True, inference_dtype="bfloat16")
+# and in the preprocessor: overrides={"device_processor": {"device": "cuda"}}
+```
+
+Measured with Snow0-Preview-LIBEROplus on one NVIDIA L4, batch size 1, two cameras, in the evaluation image (`docker/Dockerfile.eval`). One call returns 10 actions; the time includes preprocessing, not camera capture or the environment.
+
+| Setting | One call (median) | First call in a new process | GPU memory reserved by PyTorch (peak after loading) | Largest action difference from the default (actions are in [−1, 1]) |
+|---|---|---|---|---|
+| default (float32) | 135 ms | about 2 s | 3.8 GiB | — |
+| `compile_model` | 95 ms | about 67 s | 4.0 GiB | 0.000008 |
+| `compile_model` + `bfloat16` | 30 ms | about 66 s | 3.6 GiB | 0.0065 |
+
+The action differences are from 4 observations.
+
+Before you use it:
+
+- **The first call compiles and takes about a minute, in every new process.** Call the policy once before you start a robot. A different batch size compiles again (the camera resolution does not matter; images are resized first).
+- **Success rate.** With both options Snow0-Preview-LIBEROplus solved 594 of 700 LIBERO-plus tasks (84.9%), against 596 (85.1%) with the default, in one run each on the same tasks (`results/paired/paired_s700_compile_bf16_vs_default.json`). A difference below about 2.5 points cannot be seen with this measurement. We did not measure the success rate of `compile_model` alone, or of either option with Snow0-Preview-base or Snow0-Preview-LIBEROX.
+- **A simulator evaluation gets only a little faster.** The 700 tasks took 3 h 12 min with both options and 3 h 34 min with the default (one run each, on different machines): most of that time is the simulator.
+- **Only the L4 was measured.** We have not measured laptop or other GPUs, a real robot, or Windows.
+
 ## Fine-tune on your own data
 
 `scripts/train.sh` is the command we used for LIBERO-plus (batch 32, 80,000 steps, one 48 GB GPU such as an L40S):
@@ -75,7 +114,7 @@ On a 700-task subset of LIBERO-plus, Snow0-Preview-LIBEROplus scores 86.4%, agai
 | `scripts/train_liberox.sh`, `scripts/eval_liberox.sh` | The LIBERO-X fine-tuning command, and the LIBERO-X evaluation (policy server + LIBERO-X's own client; `tools/liberox_*.py`, `docker/Dockerfile.liberox`) |
 | `docker/` | The two images (training, evaluation) and the pinned Python libraries |
 | `data/` | Our own task lists: the 700-task subset (task numbers only) and the same subset as a plan file |
-| `results/` | Per-episode results and summaries behind the tables in `docs/RESULTS.md`: `liberox/` (LIBERO-X: per-episode files, paired comparisons, the 500-episode check, timing), `b80_s700_by_checkpoint/` (Snow0-Preview-LIBEROplus, five checkpoints), `no_pretraining_s700_by_checkpoint/` (the comparison model), `oft_plus_s700/`, `rerun_public_code_040000/` (a re-run of the released weights from this repository, 85.1%; `docs/REPRODUCE.md` section 4d), and `paired/` (paired comparisons, timing, load-test records; `paired/SOURCES.md` says how each is made) |
+| `results/` | Per-episode results and summaries behind the tables in `docs/RESULTS.md`: `liberox/` (LIBERO-X: per-episode files, paired comparisons, the 500-episode check, timing), `b80_s700_by_checkpoint/` (Snow0-Preview-LIBEROplus, five checkpoints), `no_pretraining_s700_by_checkpoint/` (the comparison model), `oft_plus_s700/`, `rerun_public_code_040000/` (a re-run of the released weights from this repository, 85.1%; `docs/REPRODUCE.md` section 4d), `rerun_compile_bf16_040000/` (the same weights with `compile_model` and `bfloat16`, 84.9%; see Faster inference), and `paired/` (paired comparisons, timing, load-test records; `paired/SOURCES.md` says how each is made) |
 | `docs/REPRODUCE.md`, `docs/REPRODUCE_LIBEROX.md` | Step-by-step reproduction (LIBERO-plus; LIBERO-X), pinned inputs, what was verified and what was not |
 | `docs/LICENSES.md`, `NOTICE` | Licences, open questions and third-party notices (including the BridgeData V2 and DROID attributions) |
 | `docs/RESULTS.md`, `docs/assets/` | The results tables and their two figures |

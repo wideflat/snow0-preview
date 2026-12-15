@@ -138,15 +138,16 @@ class FlowerNetwork(nn.Module):
         self.decoder_dropped = True
 
     # --- compile -------------------------------------------------------------------------------------------------
-    def enable_compile(self, mode: str) -> None:
-        """Compile the DiT, the language encoder and the vision tower with guards (see the top of `flower_compile`). **Call once.** Weight names do not change."""
+    def enable_compile(self, mode: str, inference: bool) -> None:
+        """Compile the DiT, the language encoder and the vision tower with guards (see the top of `flower_compile`). **Call once.** Weight names do not change.
+        `inference` also sends inference through the compiled path."""
         if self._guards:
             raise FlowerNetworkError("enable_compile was already called.")
         is_training = lambda: self.training      # noqa: E731
-        self._guards["dit"] = flower_compile.guarded(self.dit, mode, lambda z, t, context, *args, **kwargs: (tuple(z.shape), tuple(context.shape)), is_training)
-        self._guards["encoder"] = flower_compile.guarded(self.backbone.language_model.encoder, mode, lambda **kwargs: tuple(kwargs["inputs_embeds"].shape), is_training)
+        self._guards["dit"] = flower_compile.guarded(self.dit, mode, lambda z, t, context, *args, **kwargs: (tuple(z.shape), tuple(context.shape)), is_training, inference)
+        self._guards["encoder"] = flower_compile.guarded(self.backbone.language_model.encoder, mode, lambda **kwargs: tuple(kwargs["inputs_embeds"].shape), is_training, inference)
         tower = self.backbone.vision_tower
-        guard = flower_compile.guarded(tower.forward_features, mode, lambda images, *args, **kwargs: tuple(images.shape), is_training)
+        guard = flower_compile.guarded(tower.forward_features, mode, lambda images, *args, **kwargs: tuple(images.shape), is_training, inference)
         self._guards["vision"] = guard
         tower.forward_features = guard           # the backbone calls forward_features directly. An instance attribute is looked up before a method of the same name
 
