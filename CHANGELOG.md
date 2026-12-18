@@ -2,6 +2,12 @@
 
 The code in this repository is versioned with git tags. The model weights on Hugging Face did not change between these versions.
 
+## v0.2.1 (2026-12-18)
+
+### Added
+
+- README section "Using a robot other than the Franka in LIBERO": what the model expects (action scale and frame, cameras, rate), what to match on another robot, what is not covered, and a statement that the released weights have not been evaluated on any other robot. Documentation only; code and weights are unchanged.
+
 ## v0.2.0 (2026-12-14)
 
 ### Added

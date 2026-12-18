@@ -100,6 +100,32 @@ Keep the other flags. Also:
 - A different action dimension needs a new output layer, which we have not tested.
 - `scripts/train_liberox.sh` is the LIBERO-X version. The settings that matter are in `docs/REPRODUCE.md` and the base model's card.
 
+## Using a robot other than the Franka in LIBERO
+
+**We have not evaluated these weights on any other robot.** The LIBERO and LIBERO-X numbers below come from one arm, the Franka Panda in simulation. Do not read them as evidence that the model transfers to another arm, and we have not measured how much error in each item below the model tolerates. This section is a checklist of what the model expects, taken from the code and the LIBERO controller configuration, not a guarantee.
+
+**The kind of robot the released weights fit:** one arm that you can drive with end-effector deltas. The model outputs 7 numbers per step, so arms with 6 or 7 joints are not a problem for the model itself: your controller turns the delta into joint motion (inverse kinematics or an impedance controller). **Not covered:** arms that cannot realise a 6-dimensional end-effector delta (for example 5 joints), joint-space control, two-arm robots, multi-finger hands and mobile bases. They need an output layer of a different size, which we have not tested (see above).
+
+**What the model expects (the training data and the evaluation use LIBERO's controller, robosuite 1.4.0 `OSC_POSE`):**
+
+| Item | What the model assumes | Where we read it |
+|---|---|---|
+| Action | 7 numbers per step, 10 steps per chunk, all in [−1, 1]. The actions are not normalised inside the model (`ACTION` is `IDENTITY`) | `snow0/policies/configuration_flower_flow.py`, the Quick start above |
+| Position (dims 0–2) | A displacement of the end effector, in the simulator's fixed frame, **not** in the gripper's own frame. In LIBERO, 1.0 is 0.05 m per step | `osc_pose.json` (`output_max` 0.05), `set_goal_position` |
+| Rotation (dims 3–5) | An axis-angle vector, also in the fixed frame, applied on the left of the current orientation. In LIBERO, 1.0 is 0.5 rad per step | `osc_pose.json` (`output_max` 0.5), `set_goal_orientation` |
+| Gripper (dim 6) | A gripper command in [−1, 1], with LIBERO's sign convention. Check it on your gripper before running a policy | |
+| Rate | Our evaluation runs the LIBERO controller at 20 Hz and executes the 10 actions of a chunk before asking again (`n_action_steps=10`). We have not tested another rate | `env_wrapper.py` (`control_freq=20`) |
+| Cameras | Two RGB views: a third-person camera (`observation.images.image`) and a wrist camera (`observation.images.image2`). The model resizes them to 224 px. The robot state is not used | Quick start above |
+| Language | An instruction string, as in the Quick start | |
+
+**What you have to match on your own robot:**
+
+1. **The scale.** Your controller must move the end effector by the same amount for an input of 1.0 (0.05 m and 0.5 rad per step in LIBERO). A controller that moves more or less per unit changes how fast the arm moves; we have not measured the effect.
+2. **The frame.** The deltas are in a fixed frame, so the frame of your controller must point the same way as the frame the training data used. A rotated frame turns "forward" into another direction; we have not measured the effect.
+3. **The tool centre point (TCP).** The model assumes its end effector is the controlled point of the gripper in the training data. If your TCP is a few centimetres away from the corresponding point between the fingers, rotation commands move the fingertips differently from what the model intends. We have not measured how large an offset the model tolerates.
+4. **The cameras.** Use the same two views, placed so that the scene looks similar to the training images. LIBERO-plus includes camera-viewpoint changes (Snow0-Preview-LIBEROplus scores 93 on that perturbation in the per-perturbation table in `docs/RESULTS.md`), but that is simulation on one arm.
+5. **Demonstrations from your robot.** Fine-tune with `scripts/train.sh` as described above. We have not run these weights without fine-tuning on another arm, and we do not know whether they would work.
+
 ## Results
 
 On a 700-task subset of LIBERO-plus, Snow0-Preview-LIBEROplus scores 86.4%, against 82.7% for OpenVLA-OFT+ (7B), run by us through the same harness; on LIBERO-X, Snow0-Preview-LIBEROX scores 37.6% on average over five levels, against 39.5% for π0.5 and 39.0% for GR00T N1.5 (both fine-tuned by us). The tables, the training curves, the per-perturbation and per-level results, and what these numbers do not show are in **[docs/RESULTS.md](docs/RESULTS.md)**. Every number there comes from the code in this repository; the per-episode result files are in `results/`.
